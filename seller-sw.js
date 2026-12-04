@@ -1,0 +1,7 @@
+const CACHE='shopsathi-seller-shell-v1';
+const SHELL=['/seller.html','/seller-manifest.webmanifest','/shopsathi-icon.svg'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&e.request.mode==='navigate'){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return r;}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/seller.html'))));});
+self.addEventListener('push',e=>{let data={title:'ShopSathi Seller',body:'A new order update is available.',url:'/seller.html'};try{data={...data,...(e.data?e.data.json():{})}}catch(_){}e.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'/shopsathi-icon.svg',badge:'/shopsathi-icon.svg',data:{url:data.url||'/seller.html'}}));});
+self.addEventListener('notificationclick',e=>{e.notification.close();const target=e.notification.data?.url||'/seller.html';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list){if('focus'in c){c.navigate(target);return c.focus()}}return clients.openWindow(target)}));});
