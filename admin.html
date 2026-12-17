@@ -119,6 +119,16 @@ h3{font-size:16px;margin:16px 0 8px}
 .pgroup summary,.dup-box summary{cursor:pointer;font-size:13px;font-weight:700;color:#35564b}
 .dup-box{background:#fff8f1;border:1px solid #f5c9a3;border-radius:14px;padding:12px;margin:0 0 14px}
 @media(max-width:900px){.pgroup-head{grid-template-columns:1fr}}
+
+.cleanup-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.cleanup-stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdfc}
+.cleanup-stat b{display:block;font-size:22px;color:var(--g)}
+.cleanup-stat span{font-size:12px;color:var(--muted)}
+.cleanup-table{width:100%;border-collapse:collapse;min-width:520px}
+.cleanup-table th,.cleanup-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;overflow-wrap:anywhere}
+.cleanup-table th{background:#f8fbf9;color:#5d6f67}
+@media(max-width:600px){.cleanup-summary{grid-template-columns:1fr 1fr}.cleanup-summary .cleanup-stat:last-child{grid-column:1/-1}}
+
 </style>
 </head><body><header class="top"><div class="topin"><div><div class="brand">Shop<span>Sathi</span> Admin</div><div class="muted" id="adminIdentity">Private administration panel</div></div><div class="actions"><button id="refreshBtn" class="light small hidden" onclick="refreshAll()">↻ Refresh</button><button id="logoutBtn" class="light small hidden" onclick="logout()">Logout</button></div></div></header><div class="wrap"><section id="loginView" class="login"><h1>Admin Login</h1><p class="muted">Sign in using an authorised ShopSathi admin account.</p><form class="form" onsubmit="login();return false"><label>Email<input id="email" type="email" autocomplete="username" placeholder="Admin email"></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label><button id="loginBtn" class="green" type="submit">Login to Admin</button></form><div id="loginMsg" class="muted" style="margin-top:12px" role="status"></div></section></div><div id="appView" class="shell hidden"><nav id="nav" class="nav" aria-label="Admin menu"></nav><main class="main"><div id="tabContent" class="panel"></div></main></div><div id="adminToast" class="toast" role="status" aria-live="polite"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL='https://gooscpeznchqkowvimdo.supabase.co';const SUPABASE_ANON_KEY='sb_publishable_ycYEaPx6KQvoHMShbx_xeQ_SmYUl3Bl';
@@ -223,7 +233,7 @@ async function logout(){currentUser=null;if(adminNoticeTimer){clearInterval(admi
 const TABS=[
   {g:'Overview',items:[['dashboard','🏠 Dashboard']]},
   {g:'Operations',items:[['shops','🏪 Shops'],['orders','🧾 Orders'],['users','👥 Users']]},
-  {g:'Catalog',items:[['products','📦 Products'],['categories','🗂 Categories'],['homepage','⭐ Homepage'],['banners','🖼 Banners']]},
+  {g:'Catalog',items:[['products','📦 Products'],['cleanup','🧹 Product Cleanup'],['categories','🗂 Categories'],['homepage','⭐ Homepage'],['banners','🖼 Banners'],['storage','🖼 Image Cleanup']]},
   {g:'Delivery & Offers',items:[['pincodes','📍 Delivery Areas'],['deliveryfees','🚚 Delivery Fees'],['coupons','🏷 Coupons']]},
   {g:'Moderation',items:[['reviews','💬 Reviews']]},
   {g:'Settings',items:[['settings','⚙️ Settings'],['activity','📜 Activity Log']]}];
@@ -235,7 +245,7 @@ function renderNav(){
 }
 function showTab(name){if(!TAB_IDS.includes(name))name='dashboard';tab=name;if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);renderNav();renderTab()}
 function renderTab(){
-  if(tab==='dashboard')renderDashboard();else if(tab==='shops')renderShops();else if(tab==='users')renderUsers();else if(tab==='orders')renderOrders();else if(tab==='products')renderProducts();else if(tab==='categories')renderCategories();else if(tab==='homepage')renderHomepage();else if(tab==='pincodes')renderPincodes();else if(tab==='deliveryfees')renderDeliveryFees();else if(tab==='banners')renderBanners();else if(tab==='coupons')renderCoupons();else if(tab==='reviews')renderReviews();else if(tab==='settings')renderSettings();else if(tab==='activity')renderActivity()
+  if(tab==='dashboard')renderDashboard();else if(tab==='shops')renderShops();else if(tab==='users')renderUsers();else if(tab==='orders')renderOrders();else if(tab==='products')renderProducts();else if(tab==='cleanup')renderProductCleanup();else if(tab==='categories')renderCategories();else if(tab==='homepage')renderHomepage();else if(tab==='pincodes')renderPincodes();else if(tab==='deliveryfees')renderDeliveryFees();else if(tab==='banners')renderBanners();else if(tab==='coupons')renderCoupons();else if(tab==='reviews')renderReviews();else if(tab==='storage')renderImageCleanup();else if(tab==='settings')renderSettings();else if(tab==='activity')renderActivity()
 }
 // ---- data ----
 async function refreshAll(){
@@ -317,7 +327,117 @@ async function saveHomepageFeatured(){
 
 // ---- activity log ----
 async function logAdmin(action,targetType,targetId,details={}){try{let {error}=await sb.from('admin_actions').insert({admin_id:currentUser.id,action,target_type:targetType,target_id:String(targetId||''),details});if(error)console.warn('admin log:',error.message)}catch(e){console.warn('admin log:',e)}}
-const ACTION_LABEL={shop_approved:'Shop approved',shop_rejected:'Shop rejected',shop_suspended:'Shop suspended',shop_pending:'Shop restored',product_hide:'Product hidden everywhere',product_edit:'Product edited',listing_toggle:'Listing enabled / disabled',order_delete:'Order deleted',coupon_delete:'Coupon deleted',products_merge:'Products merged'};
+const ACTION_LABEL={shop_approved:'Shop approved',shop_rejected:'Shop rejected',shop_suspended:'Shop suspended',shop_pending:'Shop restored',product_hide:'Product hidden everywhere',product_edit:'Product edited',listing_toggle:'Listing enabled / disabled',order_delete:'Order deleted',coupon_delete:'Coupon deleted',products_merge:'Products merged',product_orphan_delete:'Unused product permanently deleted'};
+// ---- safe bulk cleanup for unreferenced product images ----
+let imageCleanupRows=[];
+function cleanupBytes(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1024*1024)return (n/1024).toFixed(1)+' KB';return (n/1024/1024).toFixed(2)+' MB'}
+function imageCleanupPublicUrl(path){const value=String(path||'');if(/^https?:\/\//i.test(value))return value;return sb.storage.from('product-images').getPublicUrl(value).data?.publicUrl||''}
+async function renderImageCleanup(){
+  $('tabContent').innerHTML=`<div class="sectionhead"><h2>🧹 Product Image Cleanup</h2><button class="light small" onclick="loadImageCleanupPreview()">↻ Refresh list</button></div>
+  <div class="notice">Yeh tool sirf product-images bucket ki 2 din se purani aur kisi Product, Variant, Banner, Order ya Homepage Featured record mein reference na hone wali files dikhata hai. Preview ke bina kuch delete nahi hoga.</div>
+  <div class="actions"><button class="green" id="imageCleanupPreviewBtn" onclick="loadImageCleanupPreview()">Preview unused images</button><button class="danger" id="imageCleanupDeleteBtn" disabled onclick="deleteUnusedImages()">Delete all listed images</button></div>
+  <div id="imageCleanupResults"><div class="empty">Preview chalakar unused images ki list dekhein.</div></div>`;
+}
+async function loadImageCleanupPreview(){
+  const host=$('imageCleanupResults'),btn=$('imageCleanupPreviewBtn'),del=$('imageCleanupDeleteBtn');
+  if(!host)return;btn&&(btn.disabled=true);del&&(del.disabled=true);host.innerHTML='<div class="empty">Storage references check ho rahe hain…</div>';
+  try{
+    const {data,error}=await sb.functions.invoke('shopsathi-image-cleanup',{body:{action:'preview'}});
+    if(error)throw new Error(error.message||'Preview request failed');
+    if(!data?.ok)throw new Error(data?.error||'Preview could not be completed');
+    imageCleanupRows=Array.isArray(data.items)?data.items:[];
+    const total=imageCleanupRows.reduce((n,x)=>n+(Number(x.size_bytes)||0),0);
+    host.innerHTML=`<div class="cleanup-summary"><div class="cleanup-stat"><b>${imageCleanupRows.length}</b><span>Unused images found</span></div><div class="cleanup-stat"><b>${cleanupBytes(total)}</b><span>Potential storage space</span></div><div class="cleanup-stat"><b>2 days</b><span>Minimum image age</span></div></div>
+    ${imageCleanupRows.length?`<div class="tablewrap"><table class="cleanup-table"><thead><tr><th>Preview</th><th>Image path / ID</th><th>Uploaded</th><th>Size</th></tr></thead><tbody>${imageCleanupRows.map(x=>{const url=imageCleanupPublicUrl(x.path);return `<tr><td style="width:84px"><a href="${esc(url||'#')}" target="_blank" rel="noopener noreferrer" title="Open full image" ${url?'':'onclick="return false"'}><img src="${esc(url)}" alt="Unused storage image" loading="lazy" style="display:block;width:64px;height:64px;object-fit:contain;background:#f5f6f8;border:1px solid #e2e5e9;border-radius:8px" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=\'muted\'>Preview unavailable</span>')"></a></td><td style="min-width:180px;overflow-wrap:anywhere">${esc(x.path)}</td><td>${fmtDateTime(x.created_at)}</td><td>${cleanupBytes(x.size_bytes)}</td></tr>`}).join('')}</tbody></table></div><p class="muted">Thumbnail par click karke full image naye tab mein dekhein. Delete button sabhi listed images ko ek saath remove karega. Delete se pehle server references dobara check karega.</p>`:'<div class="empty">Koi eligible unused image nahi mili. Kuch delete nahi hoga.</div>'}`;
+    if(del)del.disabled=!imageCleanupRows.length;
+  }catch(e){imageCleanupRows=[];host.innerHTML=`<div class="notice">Image cleanup preview error: ${esc(e.message||e)}<br>Edge Function aur SQL setup verify karein.</div>`;}
+  finally{if(btn)btn.disabled=false}
+}
+async function deleteUnusedImages(){
+  if(!imageCleanupRows.length)return toast('Pehle preview chalayein.');
+  const count=imageCleanupRows.length,total=imageCleanupRows.reduce((n,x)=>n+(Number(x.size_bytes)||0),0);
+  const ok=await confirmBox({title:'Delete unused images permanently?',message:`Preview mein ${count} purani unused images (${cleanupBytes(total)}) mili hain. Server delete ke waqt references dobara check karega. Yeh action undo nahi ho sakta.`,confirmText:'Delete all listed images',danger:true,typeToConfirm:'DELETE IMAGES'});
+  if(!ok)return;
+  const btn=$('imageCleanupDeleteBtn');if(btn){btn.disabled=true;btn.textContent='Deleting…'}
+  try{
+    const {data,error}=await sb.functions.invoke('shopsathi-image-cleanup',{body:{action:'delete',paths:imageCleanupRows.map(x=>x.path)}});
+    if(error)throw new Error(error.message||'Delete request failed');
+    if(!data?.ok)throw new Error(data?.error||'Image deletion failed');
+    toast(`${Number(data.deleted_count)||0} deleted · ${Number(data.skipped_count)||0} skipped. ${data.message||''}`);
+    imageCleanupRows=[];await loadImageCleanupPreview();
+  }catch(e){toast('Cleanup failed: '+(e.message||e));if(btn){btn.disabled=false;btn.textContent='Delete all listed images'}}
+}
+
+// ---- Product Cleanup: preview-only checks, one-at-a-time protected deletion ----
+let productCleanupSnapshot=null;
+function cleanupNorm(v){return String(v||'').toLowerCase().normalize('NFKC').replace(/[^a-z0-9ऀ-ॿ]+/g,'').trim()}
+async function getProductCleanupSnapshot(){
+  const [p,l,h,r,m,g]=await Promise.all([
+    sb.from('products').select('id,name,brand,created_at').order('name').limit(5000),
+    sb.from('shop_products').select('id,product_id,active,products(name),shops(shop_name,status)').order('updated_at',{ascending:false}).limit(5000),
+    sb.from('homepage_featured').select('product_id').limit(5000),
+    sb.from('product_reviews').select('product_id').limit(5000),
+    sb.from('shopsathi_product_merge_members').select('product_id').limit(5000),
+    sb.from('shopsathi_product_merge_groups').select('display_product_id').limit(5000)
+  ]);
+  const err=[p,l,h,r,m,g].find(x=>x.error);
+  if(err)throw new Error(err.error.message);
+  return {products:p.data||[],listings:l.data||[],featured:h.data||[],reviews:r.data||[],members:m.data||[],groups:g.data||[]};
+}
+async function renderProductCleanup(){
+  $('tabContent').innerHTML=`<div class="sectionhead"><h2>🧹 Product Cleanup</h2><button class="light small" onclick="loadProductCleanupPreview()">↻ Refresh Preview</button></div>
+  <div class="notice"><b>Safety:</b> Yahan hidden seller listing aur unused master product alag-alag dikhte hain. Hidden listing ko delete nahi kiya jayega. Permanent delete sirf us master product ka hoga jiska koi seller listing, order-linked listing, review, homepage ya merge reference nahi hai. Duplicate suggestions sirf manual review ke liye hain—automatic merge/delete nahi hoga.</div>
+  <div class="actions"><button class="green" id="productCleanupPreviewBtn" onclick="loadProductCleanupPreview()">Check Products</button></div>
+  <div id="productCleanupResults"><div class="empty">Check Products dabakar safe cleanup preview dekhein.</div></div>`;
+}
+async function loadProductCleanupPreview(){
+  const host=$('productCleanupResults'),btn=$('productCleanupPreviewBtn');if(!host)return;
+  if(btn)btn.disabled=true;host.innerHTML='<div class="empty">Products aur references check ho rahe hain…</div>';
+  try{
+    const snap=await getProductCleanupSnapshot();productCleanupSnapshot=snap;
+    const listingIds=new Set(snap.listings.map(x=>x.product_id));
+    const featuredIds=new Set(snap.featured.map(x=>x.product_id));
+    const reviewIds=new Set(snap.reviews.map(x=>x.product_id));
+    const memberIds=new Set(snap.members.map(x=>x.product_id));
+    const displayIds=new Set(snap.groups.map(x=>x.display_product_id));
+    const orphan=snap.products.filter(p=>!listingIds.has(p.id)&&!featuredIds.has(p.id)&&!reviewIds.has(p.id)&&!memberIds.has(p.id)&&!displayIds.has(p.id));
+    const hidden=snap.listings.filter(x=>x.active===false);
+    const dupMap=new Map();
+    snap.products.forEach(p=>{const k=cleanupNorm(p.name)+'|'+cleanupNorm(p.brand);if(!cleanupNorm(p.name))return;if(!dupMap.has(k))dupMap.set(k,[]);dupMap.get(k).push(p)});
+    const duplicates=[...dupMap.values()].filter(a=>a.length>1);
+    host.innerHTML=`<div class="cleanup-summary"><div class="cleanup-stat"><b>${orphan.length}</b><span>Unused master products</span></div><div class="cleanup-stat"><b>${hidden.length}</b><span>Hidden seller listings</span></div><div class="cleanup-stat"><b>${duplicates.length}</b><span>Possible duplicate groups</span></div></div>
+      <h3>Unused master products</h3><p class="muted">Only products with zero seller listings and no homepage, review or merge reference appear here. Orders are connected through seller listings, so a product with any listing is excluded.</p>
+      ${orphan.length?`<div class="result-list">${orphan.map(p=>`<div class="result-item"><div><b>${esc(p.name||'Unnamed product')}</b><div class="muted">${esc(p.brand||'No brand')} · ${esc(p.id)}</div><div class="muted">Created: ${fmtDate(p.created_at)}</div></div><button class="danger small" onclick="deleteOrphanProduct('${esc(p.id)}')">Delete permanently</button></div>`).join('')}</div>`:'<div class="empty">Koi safe unused master product nahi mila.</div>'}
+      <h3>Hidden seller listings</h3><p class="muted">Ye sirf seller ki disabled listing hai. Master product aur doosre sellers ka data safe rahega. Yahan se listing ko wapas enable kar sakte hain.</p>
+      ${hidden.length?`<div class="result-list">${hidden.map(l=>`<div class="result-item"><div><b>${esc(l.products?.name||'Product')}</b><div class="muted">${esc(l.shops?.shop_name||'Shop')} · Listing ${esc(l.id)}</div></div><button class="green small" onclick="restoreCleanupListing('${esc(l.id)}')">Enable listing</button></div>`).join('')}</div>`:'<div class="empty">Koi hidden seller listing nahi mili.</div>'}
+      <h3>Possible duplicate suggestions</h3><p class="muted">Same normalized product name + brand ke groups. Names similar hone se products automatically duplicate prove nahi hote—size, pack, variant aur image check karein. Koi automatic action nahi hoga.</p>
+      ${duplicates.length?`<div class="result-list">${duplicates.map(a=>`<div class="detail-card"><b>${esc(a[0].name||'Product')} · ${esc(a[0].brand||'No brand')}</b>${a.map(p=>`<div class="muted">${esc(p.name)} · ${esc(p.id)}</div>`).join('')}</div>`).join('')}</div>`:'<div class="empty">Same name + brand ka koi possible duplicate group nahi mila.</div>'}
+      <p class="muted">Storage images ki cleanup alag “Image Cleanup” tab mein hai. Is preview se koi image delete nahi hoti.</p>`;
+  }catch(e){productCleanupSnapshot=null;host.innerHTML=`<div class="notice">Product Cleanup preview complete nahi ho saka: ${esc(e.message||e)}. Safety ke liye delete option enable nahi kiya gaya.</div>`;}
+  finally{if(btn)btn.disabled=false;}
+}
+async function deleteOrphanProduct(id){
+  if(!productCleanupSnapshot)return toast('Pehle fresh preview chalayein.');
+  const product=productCleanupSnapshot.products.find(p=>p.id===id);if(!product)return toast('Product preview mein nahi mila. Refresh karein.');
+  const ok=await confirmBox({title:'Delete this unused product permanently?',message:`${product.name||'This product'} ka preview mein koi seller listing, homepage, review ya merge reference nahi mila. Delete se pehle references dobara check honge. Yeh action undo nahi ho sakta.`,confirmText:'Delete product',danger:true,typeToConfirm:'DELETE PRODUCT'});if(!ok)return;
+  try{
+    const fresh=await getProductCleanupSnapshot();
+    const hasListing=fresh.listings.some(x=>x.product_id===id),hasFeatured=fresh.featured.some(x=>x.product_id===id),hasReview=fresh.reviews.some(x=>x.product_id===id),hasMember=fresh.members.some(x=>x.product_id===id),hasDisplay=fresh.groups.some(x=>x.display_product_id===id);
+    if(hasListing||hasFeatured||hasReview||hasMember||hasDisplay)return toast('Delete rok diya: product ka reference ab mil raha hai.');
+    const {data,error}=await sb.from('products').delete().eq('id',id).select('id');
+    if(error)return toast('Delete blocked safely: '+error.message);
+    if(!data?.length)return toast('Product delete nahi hua. Admin permission/RLS check karein.');
+    await logAdmin('product_orphan_delete','product',id,{name:product.name,reason:'No listing, homepage, review or merge references at recheck'});
+    toast('Unused product permanently deleted.');await loadProductCleanupPreview();
+  }catch(e){toast('Delete blocked safely: '+(e.message||e));}
+}
+async function restoreCleanupListing(id){
+  const ok=await confirmBox({title:'Enable this seller listing?',message:'Sirf selected seller listing enable hogi. Product, price, stock aur doosre sellers ki listings change nahi hongi.',confirmText:'Enable listing'});if(!ok)return;
+  const {error}=await sb.from('shop_products').update({active:true,updated_at:new Date().toISOString()}).eq('id',id).eq('active',false);
+  if(error)return toast('Listing enable failed: '+error.message);
+  await logAdmin('listing_toggle','listing',id,{active:true,source:'product_cleanup'});toast('Seller listing enabled.');await loadProductCleanupPreview();
+}
+
 async function renderActivity(){
   let {data,error}=await sb.from('admin_actions').select('id,admin_id,action,target_type,target_id,details,created_at').order('created_at',{ascending:false}).limit(100);
   if(error){$('tabContent').innerHTML='<h2>Activity Log</h2><div class="notice">The activity log table was not found. <b>shopsathi_admin_upgrade.sql</b> in the Supabase SQL Editor.<br>'+esc(error.message)+'</div>';return}
@@ -333,12 +453,9 @@ async function renderProducts(){
   let map=new Map();
   (data||[]).forEach(l=>{let id=l.product_id;if(!map.has(id))map.set(id,{id,name:l.products?.name||'—',brand:l.products?.brand||'',size:l.products?.size||'',listings:[]});map.get(id).listings.push(l)});
   productGroups=[...map.values()];
-  let byKey=new Map();
-  productGroups.forEach(g=>{let n=normKey(g.name);if(!n)return;let k=n+'|'+normKey(g.brand)+'|'+normKey(g.size);if(!byKey.has(k))byKey.set(k,[]);byKey.get(k).push(g)});
-  window.dupGroups=[...byKey.values()].filter(a=>a.length>1);
-  let dupHtml=window.dupGroups.length?`<details class="dup-box" open><summary><b>⚠ ${window.dupGroups.length} possible duplicate product(s)</b></summary><p class="muted">Products with the same name, brand, and size appear as separate cards. Choose the product you want to keep, then select “Merge into this product”.</p>${window.dupGroups.map((grp,gi)=>`<div class="detail-card" style="margin-bottom:10px">${grp.map((g,pi)=>`<div class="result-item" style="margin-bottom:6px"><div><b>${esc(g.name)}</b><div class="muted">${esc([g.brand,g.size].filter(Boolean).join(' · ')||'—')} · ${g.listings.length} listing(s)</div></div><button class="green small" onclick="mergeDup(${gi},${pi})">Merge into this product</button></div>`).join('')}</div>`).join('')}</details>`:'';
-  $('tabContent').innerHTML=`<h2>Products <span class="muted">(${productGroups.length} products · ${(data||[]).length} listings)</span></h2>${(data||[]).length>=1000?'<div class="notice">Sirf latest 1000 listings load hui hain.</div>':''}${dupHtml}<label class="admin-search"><b>Search products / shops</b><input class="searchbox" id="adminProductsSearch" type="search" placeholder="Product name, brand ya shop name…" autocomplete="off"></label><div id="adminProductEditor"></div><div id="adminProductsList"></div>`;
-  $('adminProductsSearch').addEventListener('input',e=>drawProductGroups(e.target.value));drawProductGroups()
+  window.dupGroups=[];let dupHtml='';
+  $('tabContent').innerHTML=`<h2>Products <span class="muted">(${productGroups.length} products · ${(data||[]).length} listings)</span></h2>${(data||[]).length>=1000?'<div class="notice">Sirf latest 1000 listings load hui hain.</div>':''}${dupHtml}<section id="productMergeHistory" class="detail-card" style="margin:12px 0"><b>Merge History</b><div class="muted">Loading saved merge records…</div></section><label class="admin-search"><b>Search products / shops</b><input class="searchbox" id="adminProductsSearch" type="search" placeholder="Product name, brand ya shop name…" autocomplete="off"></label><div class="detail-card" style="margin:12px 0"><b>Customer-facing Product Merge</b><p class="muted">Kisi bhi 2 ya zyada products ko select karein. Seller ke original products, listing IDs, prices aur stock bilkul nahi badlenge.</p><div class="actions"><button class="green" onclick="mergeSelectedProducts()">Merge Selected Products</button><button class="light" onclick="clearMergeSelection()">Clear Selection</button></div></div><div id="adminProductEditor"></div><div id="adminProductsList"></div>`;
+  $('adminProductsSearch').addEventListener('input',e=>drawProductGroups(e.target.value));drawProductGroups();renderMergeHistory()
 }
 function drawProductGroups(term=''){
   let q=term.trim().toLowerCase(),list=productGroups.filter(g=>!q||[g.name,g.brand,...g.listings.map(l=>l.shops?.shop_name)].some(v=>String(v||'').toLowerCase().includes(q)));
@@ -346,7 +463,36 @@ function drawProductGroups(term=''){
     let act=g.listings.filter(l=>l.active),prices=act.map(l=>Number(l.selling_price)).filter(Number.isFinite),stock=act.reduce((n,l)=>n+Number(l.stock_qty||0),0);
     let range=prices.length?(Math.min(...prices)===Math.max(...prices)?money(prices[0]):money(Math.min(...prices))+' – '+money(Math.max(...prices))):'—';
     let rows=g.listings.map(l=>`<tr><td data-label="Shop"><b>${esc(l.shops?.shop_name||'—')}</b></td><td data-label="MRP">${money(l.mrp)}</td><td data-label="Price">${money(l.selling_price)}</td><td data-label="Stock">${l.stock_qty}</td><td data-label="Status">${l.active?'Active':'Disabled'}</td><td data-label="Action"><button class="${l.active?'amber':'green'} small" onclick="toggleListing('${l.id}',${!l.active})">${l.active?'Disable':'Enable'}</button></td></tr>`).join('');
-    return `<div class="pgroup"><div class="pgroup-head"><div class="pgroup-title"><b>${esc(g.name)}</b><div class="muted">${esc([g.brand,g.size].filter(Boolean).join(' · ')||'—')}</div></div><div class="pgroup-meta"><span class="badge">${act.length}/${g.listings.length} seller${g.listings.length>1?'s':''}</span><b>${range}</b><span class="muted">Stock ${stock}</span></div><div class="actions"><button class="green small" onclick="openAdminProductEdit('${g.id}')">Edit</button><button class="light small" onclick="openAdminVariants('${g.id}')">Variants</button><button class="light small" onclick="managePrioritySeller('${g.id}')">${g.listings.some(l=>l.is_priority)?'★ Priority: '+esc(g.listings.find(l=>l.is_priority)?.shops?.shop_name||'Set'):'Set Priority Seller'}</button><button class="danger small" onclick="adminDeleteProduct('${g.id}')">Hide Everywhere</button></div></div><details><summary>Shop-wise listings (${g.listings.length})</summary><div class="tablewrap"><table class="table rcards"><thead><tr><th>Shop</th><th>MRP</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div></details></div>`}).join('')||'<div class="empty">No matching product or shop found.</div>'
+    return `<div class="pgroup"><div class="pgroup-head"><label style="display:flex;align-items:center;gap:6px;margin-right:8px"><input type="checkbox" class="merge-product-check" value="${esc(g.id)}" aria-label="Select ${esc(g.name)} for merge"></label><div class="pgroup-title"><b>${esc(g.name)}</b><div class="muted">${esc([g.brand,g.size].filter(Boolean).join(' · ')||'—')}</div></div><div class="pgroup-meta"><span class="badge">${act.length}/${g.listings.length} seller${g.listings.length>1?'s':''}</span><b>${range}</b><span class="muted">Stock ${stock}</span></div><div class="actions"><button class="green small" onclick="openAdminProductEdit('${g.id}')">Edit</button><button class="light small" onclick="openAdminVariants('${g.id}')">Variants</button><button class="light small" onclick="managePrioritySeller('${g.id}')">${g.listings.some(l=>l.is_priority)?'★ Priority: '+esc(g.listings.find(l=>l.is_priority)?.shops?.shop_name||'Set'):'Set Priority Seller'}</button><button class="danger small" onclick="adminDeleteProduct('${g.id}')">Hide Everywhere</button></div></div><details><summary>Shop-wise listings (${g.listings.length})</summary><div class="tablewrap"><table class="table rcards"><thead><tr><th>Shop</th><th>MRP</th><th>Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div></details></div>`}).join('')||'<div class="empty">No matching product or shop found.</div>'
+}
+
+async function renderMergeHistory(){
+  let host=$('productMergeHistory');if(!host)return;
+  let {data,error}=await sb.from('shopsathi_product_merge_groups').select('id,display_product_id,created_at,shopsathi_product_merge_members(product_id,products(name))').order('created_at',{ascending:false}).limit(50);
+  if(error){host.innerHTML=`<b>Merge History</b><div class="notice" style="margin-top:8px">Customer-facing merge setup ke liye nayi migration SQL run karein. ${esc(error.message)}</div>`;return}
+  let rows=(data||[]).map(g=>{let names=(g.shopsathi_product_merge_members||[]).map(x=>x.products?.name||x.product_id);return `<tr><td>${fmtDateTime(g.created_at)}</td><td>${esc(names.join(' + '))}</td><td>${names.length} products</td><td><button class="danger small" onclick="unmergeProduct('${g.id}')">Unmerge</button></td></tr>`}).join('');
+  host.innerHTML=`<div class="sectionhead"><div><b>Active Merge Groups</b><div class="muted">Unmerge karne par customer ko original products alag dikhne lagenge.</div></div><button class="light small" onclick="renderMergeHistory()">↻ Refresh</button></div><div class="tablewrap"><table class="table rcards"><thead><tr><th>Date</th><th>Products</th><th>Count</th><th>Action</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="empty">Abhi koi active merge nahi hai.</td></tr>'}</tbody></table></div>`;
+}
+function clearMergeSelection(){document.querySelectorAll('.merge-product-check').forEach(x=>x.checked=false)}
+async function mergeSelectedProducts(){
+  let ids=[...document.querySelectorAll('.merge-product-check:checked')].map(x=>x.value);
+  if(ids.length<2)return toast('Merge ke liye kam se kam 2 products select karein.');
+  let existing=await sb.from('shopsathi_product_merge_members').select('product_id').in('product_id',ids);
+  if(existing.error)return toast('Merge status check failed: '+existing.error.message);
+  if((existing.data||[]).length)return toast('Selected product mein se koi pehle se merged hai. Pehle us group ko Unmerge karein.');
+  let displayId=ids[0],{data:group,error}=await sb.from('shopsathi_product_merge_groups').insert({display_product_id:displayId}).select('id').single();
+  if(error)return toast('Merge failed: '+error.message);
+  let members=ids.map(product_id=>({group_id:group.id,product_id}));let {error:me}=await sb.from('shopsathi_product_merge_members').insert(members);
+  if(me){await sb.from('shopsathi_product_merge_groups').delete().eq('id',group.id);return toast('Merge failed safely: '+me.message)}
+  logAdmin('products_merge','product',displayId,{summary:'Customer-facing merge group created; '+ids.length+' original products preserved'});
+  toast(ids.length+' products customer ko ek saath dikhaye jayenge. Seller data unchanged.');await renderProducts();
+}
+async function unmergeProduct(groupId){
+  let ok=await confirmBox({title:'Unmerge these products?',message:'Customer-facing group remove hoga. Seller ke original products aur listings bilkul unchanged rahenge.',confirmText:'Unmerge',danger:true,typeToConfirm:'UNMERGE'});
+  if(!ok)return;
+  let {error}=await sb.from('shopsathi_product_merge_groups').delete().eq('id',groupId);
+  if(error)return toast('Unmerge failed: '+error.message);
+  toast('Products alag-alag restore ho gaye.');await renderProducts();
 }
 
 async function managePrioritySeller(productId){
@@ -369,17 +515,6 @@ async function clearPrioritySeller(productId){
   if(error)return toast('Automatic mode restore failed: '+error.message);
   toast('Automatic lowest-price mode restored.');await renderProducts();
 }
-async function mergeDup(gi,pi){
-  let grp=window.dupGroups[gi];if(!grp)return;let keep=grp[pi],others=grp.filter((_,i)=>i!==pi);
-  let r=await confirmBox({title:'"'+keep.name+'" — merge into this product?',message:others.length+' duplicate product ki shop listings is product ke neeche aa jayengi. Agar kisi shop ki listing dono par thi, to duplicate wali hide ho jayegi. Orders safe rahenge.',confirmText:'Merge',danger:true,typeToConfirm:'MERGE'});if(!r)return;
-  let moved=0,hidden=0;
-  for(let o of others){let {data,error}=await sb.rpc('shopsathi_admin_merge_products',{p_keep:keep.id,p_remove:o.id});
-    if(error){return toast(/function|schema cache|PGRST202/i.test(error.message+(error.code||''))?'The merge function was not found. Run shopsathi_admin_upgrade.sql first.':'Merge failed: '+error.message)}
-    moved+=Number(data?.moved||0);hidden+=Number(data?.hidden||0)}
-  logAdmin('products_merge','product',keep.id,{name:keep.name,summary:keep.name+' ← '+others.length+' duplicate(s), '+moved+' moved, '+hidden+' hidden'});
-  toast(moved+' listing move hui'+(hidden?', '+hidden+' duplicate hide hui.':'.'));renderProducts()
-}
-
 async function renderDeliveryFees(){let [{data:setting,error:se},{data:products,error:pe}]=await Promise.all([sb.from('app_settings').select('setting_value').eq('setting_key','default_delivery_fee').maybeSingle(),sb.from('products').select('id,name,brand,delivery_fee_override').order('name')]);if(se||pe){$('tabContent').innerHTML='<div class="notice">Delivery Fee setup is unavailable. Check that the ShopSathi 2.0 SQL migration has been applied. '+esc((se||pe).message)+'</div>';return}let defaultFee=Number(setting?.setting_value?.amount||0);let rows=(products||[]).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.brand||'')}</div></td><td>${p.delivery_fee_override===null?'Use Default':money(p.delivery_fee_override)}</td><td><input id="df_${p.id}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Default" value="${p.delivery_fee_override===null?'':Number(p.delivery_fee_override)}" style="max-width:125px"></td><td><div class="actions"><button class="green small" onclick="saveProductDeliveryFee('${p.id}')">Save Custom</button><button class="light small" onclick="resetProductDeliveryFee('${p.id}')">Use Default</button></div></td></tr>`).join('');$('tabContent').innerHTML=`<h2>Delivery Fee Management</h2><div class="detail-card" style="max-width:560px;margin-bottom:16px"><h3>Default Delivery Fee</h3><p class="muted">This fee applies to products without a custom fee. It is charged once per product line and is not multiplied by quantity.</p><div class="form"><label>Default Home Delivery Fee (₹)<input id="defaultDeliveryFee" type="number" min="0" step="0.01" inputmode="decimal" value="${defaultFee}"></label><button class="green" onclick="saveDefaultDeliveryFee()">Save Default Fee</button></div><p class="muted">Store Pickup is always free. Sellers and customers cannot change this fee.</p></div><h3>Product-wise Custom Fee</h3><div class="admin-search"><input class="searchbox" id="deliveryFeeSearch" type="search" placeholder="Product name ya brand search karein…"></div><div class="tablewrap"><table class="table"><thead><tr><th>Product</th><th>Current Fee</th><th>Custom Fee (₹)</th><th>Action</th></tr></thead><tbody id="deliveryFeeRows">${rows||'<tr><td colspan="4" class="empty">No products found.</td></tr>'}</tbody></table></div>`;let search=$('deliveryFeeSearch');search.addEventListener('input',()=>{let q=search.value.trim().toLowerCase();document.querySelectorAll('#deliveryFeeRows tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none')})}
 async function saveDefaultDeliveryFee(){let v=Number($('defaultDeliveryFee').value);if(!Number.isFinite(v)||v<0)return toast('Enter a valid default fee of zero or more.');let {error}=await sb.rpc('shopsathi_admin_set_default_delivery_fee',{p_fee:v});if(error)return toast('Save failed: '+error.message);toast('Default delivery fee saved.');renderDeliveryFees()}
 async function saveProductDeliveryFee(id){let raw=$('df_'+id).value.trim();if(!raw)return toast('Enter a custom fee or select Use Default.');let v=Number(raw);if(!Number.isFinite(v)||v<0)return toast('Enter a valid product fee of zero or more.');let {error}=await sb.rpc('shopsathi_admin_set_product_delivery_fee',{p_product_id:id,p_fee:v});if(error)return toast('Save failed: '+error.message);toast('Custom product fee saved.');renderDeliveryFees()}
