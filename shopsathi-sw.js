@@ -57,16 +57,16 @@ self.addEventListener('fetch', event => {
 // Seller order alerts use this shared root-scope worker.
 self.addEventListener('push', event => {
   let data = {
-    title: 'New order aaya hai',
+    title: 'ShopSathi Notification',
     body: 'Dekhne ke liye tap karein',
-    url: '/seller.html',
+    url: '/index.html',
     tag: 'shopsathi-order'
   };
   try {
     if (event.data) data = { ...data, ...event.data.json() };
   } catch (_) {}
 
-  event.waitUntil(self.registration.showNotification(data.title || 'ShopSathi', {
+  event.waitUntil(self.registration.showNotification('ShopSathi Notification', {
     body: data.body || 'ShopSathi par naya update hai.',
     tag: data.tag || 'shopsathi-notification',
     renotify: true,
@@ -74,7 +74,7 @@ self.addEventListener('push', event => {
     vibrate: [300, 100, 300],
     icon: '/shopsathi-icon-192.png',
     badge: '/shopsathi-icon.svg',
-    data: { url: data.url || '/seller.html' }
+    data: { url: data.url || '/index.html' }
   }));
 });
 
