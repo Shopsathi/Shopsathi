@@ -11,7 +11,7 @@ async function enableCustomerPush(silent){
   let sub=await reg.pushManager.getSubscription();
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:customerB64ToUint8Array(CUSTOMER_VAPID_PUBLIC_KEY)});
   const {data:{user},error:userError}=await sb.auth.getUser();if(userError||!user)throw new Error('Please login again.');
-  const j=sub.toJSON();const {error}=await sb.from('push_subscriptions').upsert({user_id:user.id,role:'customer',endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});
+  const j=sub.toJSON(); const {error}=await sb.rpc('register_customer_push',{   p_endpoint:j.endpoint,   p_p256dh:j.keys.p256dh,   p_auth:j.keys.auth });
   if(error)throw error;
   await refreshCustomerPushButton();if(!silent)showCustomerNotice('Order notifications enabled successfully.');
  }catch(e){console.error('Customer push setup:',e);if(!silent)showCustomerNotice('Unable to enable notifications: '+(e.message||e))}
