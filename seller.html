@@ -1,75 +1,72 @@
-<!doctype html><html lang="en"><head><link rel="manifest" href="/seller-manifest.webmanifest"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e"><meta name="robots" content="noindex"><title>ShopSathi Seller Center</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!doctype html><html lang="en"><head><script src="/common.js"></script><link rel="manifest" href="/seller-manifest.webmanifest"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123f91"><meta name="robots" content="noindex"><title>ShopSathi Seller Center</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0f766e;--gd:#115e59;--mint:#e6f4f1;--ink:#172b22;--muted:#66756d;--line:#e3ebe7;--bg:#f7faf8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;font-family:Inter,"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-.01em}
+body{margin:0;font-family:Inter,"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 button,input,select,textarea{font:inherit;max-width:100%;min-width:0}
 button{cursor:pointer;border:0}
 img{max-width:100%}
-[hidden]{display:none!important}
-.wrap{max-width:1100px;margin:auto;padding:0 16px}
-.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:15;box-shadow:0 2px 12px rgba(18,55,35,.04)}
-.header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0}
-.brand{font-size:22px;font-weight:900;white-space:nowrap;letter-spacing:-.8px;color:#163d2a}
-.brand span{color:var(--g)}
-.brand small{font-size:11px;font-weight:800;letter-spacing:.12em;color:#fff;background:var(--g);padding:3px 7px;border-radius:8px;margin-left:6px;vertical-align:middle}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:11px 15px;font-weight:800;font-size:14px;text-decoration:none;transition:transform .16s,box-shadow .16s,background .16s}
+[hidden]{display:none !important}
+.wrap{margin:auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:15}
+.header{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-weight:900;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand-logo{width:40px;height:40px;object-fit:cover;border-radius:10px;display:block;flex:none}
+.brand small{font-weight:800;padding:3px 7px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 15px;font-size:14px;text-decoration:none}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.6;cursor:wait}
-.green{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;box-shadow:0 5px 14px rgba(15,118,110,.22)}
-.light{background:#fff;border:1px solid var(--line);color:#1f4a3f}
-.light:hover{background:#f3faf8}
+.green{color:#fff}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f97316;outline-offset:2px}
 .status{color:var(--muted);font-size:12px;line-height:1.55}
 .empty{background:#fff;border:1px dashed #d4e4de;border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted)}
 .notice{background:#fff9e9;border:1px solid #f2e5bd;border-radius:12px;padding:12px;font-size:12px;margin:10px 0;color:#775d25;line-height:1.5}
 .form{display:grid;gap:12px;margin:12px 0}
-.form label{display:block;font-size:13px;font-weight:700;color:#35564b}
+.form label{display:block;font-weight:700}
 .form input,.form select,.form textarea{display:block;width:100%;padding:12px;border:1px solid #dae6e1;border-radius:12px;margin-top:5px;background:#fff;outline:none}
 .form input:focus,.form select:focus,.form textarea:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
 .form input[type=file]{padding:9px;background:#f7fbf9}
 .form textarea{min-height:84px;resize:vertical}
 .form small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
-@media(max-width:767px){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
-.seller-page-wrap{max-width:900px;margin:12px auto;padding:0 12px}
-#sellerContent{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;min-height:55vh}
+@media(max-width:767px){
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px !important}
+}
 #sellerContent h2,#sellerContent h3{letter-spacing:-.3px}
-
-.seller-hero{background:linear-gradient(135deg,#0b4f4a,#0f766e 62%,#2a9d8f);color:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 25px #0f766e26}
-.seller-dashboard{display:grid;gap:14px;padding:2px}
-.seller-hero h2{margin:4px 0 10px;font-size:22px}
-.seller-hero small{opacity:.8;letter-spacing:.12em}
-.seller-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.seller-stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:13px;padding:11px}
-.seller-stat strong{display:block;font-size:23px}
-.seller-stat span{font-size:12px;opacity:.85}
-.seller-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seller-actions button{font-size:12px;min-height:54px;padding:9px 6px;border-radius:12px}
-.seller-shop-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.seller-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
-.seller-section h3{margin:0 0 8px}
+.seller-dashboard{display:grid}
+.seller-stats{display:grid}
+.seller-stat strong{display:block}
+/* Seller panel clarity improvements */
+.seller-actions{display:grid}
+.seller-shop-card{display:flex;justify-content:space-between;gap:8px}
 .seller-section .form{margin-top:10px}
-.seller-submit{width:100%;min-height:48px}
+.seller-submit{width:100%}
 .seller-product-search{width:100%;padding:12px 14px;border:1px solid #dfeae3;border-radius:14px;margin:12px 0;background:#fff}
-.seller-product-row{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px;background:#fff;border:1px solid #e6eee8;border-radius:16px}
-.seller-product-row img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#f2f8f4}
+.seller-product-row{display:flex;align-items:center;gap:10px}
+.seller-product-row img{width:64px;height:64px}
 .seller-product-row .sp-info{min-width:0;flex:1}
 .seller-product-row .sp-info b{display:block;overflow-wrap:anywhere}
 .seller-product-row .sp-actions{display:flex;flex-wrap:wrap;gap:6px}
 .seller-product-row .btn{padding:8px 10px;font-size:12px}
-@media (max-width:420px){.seller-product-row{align-items:flex-start;flex-wrap:wrap}.seller-product-row .sp-actions{width:100%}.seller-product-row .sp-actions button{flex:1}}
-.seller-order-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
-.seller-order-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:9px;min-height:70px}
+@media (max-width:420px){
+  .seller-product-row{align-items:flex-start;flex-wrap:wrap}
+  .seller-product-row .sp-actions{width:100%}
+  .seller-product-row .sp-actions button{flex:1}
+}
+.seller-order-summary{display:grid;gap:9px;margin:10px 0}
+.seller-order-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:9px}
 .seller-order-stat b{font-size:25px;color:var(--g)}
 .seller-order-stat span{font-size:12px;font-weight:750;color:var(--muted)}
 .seller-order-stat.pending{background:#fff8e8;border-color:#f1dcae}
 .seller-order-stat.pending b{color:#a86b00}
 .seller-order-stat.done b{color:#16824a}
 .seller-order-total{font-size:13px;color:var(--muted);margin:8px 0 14px}
-.seller-push-btn{margin-left:8px;min-height:38px;padding:9px 13px}.seller-push-btn.is-enabled{background:#e5f6eb;border:1px solid #9ed8b1;color:#146c38;box-shadow:none}.seller-push-btn.is-disabled{background:#fff;border:1px solid #dce5e0;color:#42564c}.seller-push-btn:disabled{opacity:1;cursor:default}
-.seller-order-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;margin:11px 0;box-shadow:0 3px 12px #0a57300a}
+.seller-notification-section .seller-push-btn{margin-left:0;padding:10px 13px}
+.seller-push-btn{margin-left:8px;min-height:38px;padding:9px 13px}
+.seller-push-btn.is-enabled{border:1px solid #9ed8b1;box-shadow:none}
+.seller-push-btn.is-disabled{border:1px solid #dce5e0}
+.seller-push-btn:disabled{opacity:1;cursor:default}
+.seller-order-card{background:#fff;border:1px solid var(--line);padding:13px;margin:11px 0}
 .seller-order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .seller-order-number{display:block;font-size:15px}
 .seller-order-top small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
@@ -83,16 +80,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .seller-order-customer div{color:var(--muted)}
 .seller-order-items-title{font-weight:800;font-size:13px;margin:11px 0 5px}
 .seller-order-bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:11px 0;font-size:12px;color:var(--muted)}
-.seller-order-bottom strong{color:var(--g);font-size:14px}.seller-payment-breakdown{background:#f5faf7;border:1px solid #e0ebe5;border-radius:12px;padding:10px;margin:8px 0;font-size:12px;line-height:1.7;color:#52655a}.seller-payment-breakdown>b{display:block;color:#173c34;margin-bottom:3px}.seller-payment-breakdown strong{color:var(--g)}
+.seller-order-bottom strong{color:var(--g);font-size:14px}
+.seller-payment-breakdown{background:#f5faf7;border:1px solid #e0ebe5;border-radius:12px;padding:10px;margin:8px 0;font-size:12px;line-height:1.7;color:#52655a}
+.seller-payment-breakdown>b{display:block;color:#173c34;margin-bottom:3px}
+.seller-payment-breakdown strong{color:var(--g)}
 .seller-order-status-label{display:block;font-size:12px;font-weight:800;margin-top:4px}
 .seller-order-status-label select{display:block;width:100%;padding:10px;margin-top:5px;border:1px solid var(--line);border-radius:10px;background:#f9fcfa}
+.seller-order-status-label input{display:block;width:100%;padding:10px;margin-top:5px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .seller-order-update{width:100%;margin-top:8px}
-@media (max-width:360px){.seller-order-summary{gap:6px}.seller-order-stat{padding:9px}.seller-order-stat b{font-size:22px}.seller-order-card{padding:11px}}
+@media (max-width:360px){
+  .seller-order-summary{gap:6px}
+  .seller-order-stat{padding:9px}
+  .seller-order-stat b{font-size:22px}
+  .seller-order-card{padding:11px}
+}
 .seller-orders-page{max-width:850px;margin:0 auto;padding:0 14px 24px;min-height:100dvh}
 .seller-orders-fixed-head{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 0;background:#f3f7f5;border-bottom:1px solid #dce7df;margin-bottom:10px}
 .seller-orders-fixed-head h2{margin:0;font-size:20px;color:#123d28}
 .seller-orders-fixed-head small{display:block;color:#64766a;font-size:11px;margin-top:3px}
-.seller-order-summary{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.seller-order-summary{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
 .seller-order-stat{flex-direction:column;align-items:flex-start;justify-content:center;min-height:82px}
 .seller-order-item-full{display:grid;grid-template-columns:64px minmax(0,1fr)auto;align-items:start;gap:10px;padding:12px 0;border-bottom:1px solid #edf1ee}
 .seller-order-item-full img, .seller-order-item-image-placeholder{width:64px;height:64px;object-fit:contain;background:#f5f8f6;border-radius:10px;border:1px solid #e4ebe6}
@@ -104,33 +110,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .seller-order-prices{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;margin-top:6px;color:#52655a}
 .seller-order-qty{font-size:11px;margin-top:4px;color:#40594a}
 .seller-order-line-total{font-size:12px;white-space:nowrap;padding-top:2px;color:#123d28}
-@media (max-width:520px){.seller-order-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}.seller-orders-fixed-head h2{font-size:18px}.seller-order-item-full{grid-template-columns:54px minmax(0,1fr);gap:8px}.seller-order-item-full img, .seller-order-item-image-placeholder{width:54px;height:54px}.seller-order-line-total{grid-column:2;justify-self:start;font-size:13px}.seller-order-card{padding:12px}.seller-orders-page{padding-left:10px;padding-right:10px}}
-.seller-add-cta{font-size:16px;min-height:54px}
-.seller-actions button{display:flex;flex-direction:column;gap:2px}
-.page-title-row{display:flex;align-items:center;gap:12px;margin:0 0 8px}
-.page-title-row h3{margin:0;font-size:19px}
+/* Mobile fit: header wraps, language picker stays inside screen, action tiles never leave a lone odd card */
+@media (max-width:520px){
+  .seller-order-summary{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .seller-orders-fixed-head h2{font-size:18px}
+  .seller-order-item-full{grid-template-columns:54px minmax(0,1fr);gap:8px}
+  .seller-order-item-full img, .seller-order-item-image-placeholder{width:54px;height:54px}
+  .seller-order-line-total{grid-column:2;justify-self:start;font-size:13px}
+  .seller-order-card{padding:12px}
+  .seller-orders-page{padding-left:10px;padding-right:10px}
+}
+.seller-add-cta{font-size:16px}
+/* Product and stock screens */
+.page-title-row{display:flex;align-items:center}
+.page-title-row h3{margin:0}
 .step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0f766e;color:#fff;font-size:12px;margin-right:8px;vertical-align:middle}
 .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .price-hint{font-size:12px;font-weight:700;color:#0f766e;line-height:1.4}
 .price-hint:empty{display:none}
-.seller-switch{display:flex!important;gap:12px;align-items:flex-start;padding:12px;border:1px solid #cfe5e0;border-radius:14px;background:#f1f8f6;cursor:pointer}
+.seller-switch{display:flex !important;gap:12px;align-items:flex-start;padding:12px;border:1px solid #cfe5e0;cursor:pointer}
 .form .seller-switch input{width:20px;height:20px;margin:2px 0 0;accent-color:#0f766e;flex:0 0 20px}
 .seller-switch b{display:block;font-size:14px;color:#173c34}
 .seller-switch small{font-size:12px;color:#5b6f67;font-weight:500;margin-top:3px;line-height:1.45}
-.variant-row{border:1px solid #dbe8e3;border-radius:14px;padding:12px;margin:10px 0;background:#fbfdfc;display:grid;gap:10px}
+.variant-row{margin:10px 0;display:grid}
 .variant-row-head{display:flex;justify-content:space-between;align-items:center}
-.variant-row label{display:block;font-size:13px;font-weight:700;color:#35564b}
-.variant-row input{display:block;width:100%;padding:12px;border:1px solid #dae6e1;border-radius:12px;margin-top:5px;background:#fff;outline:none}
+.variant-row label{display:block;font-weight:700}
+.variant-row input{display:block;width:100%;padding:12px;border:1px solid #dae6e1;border-radius:12px;background:#fff;outline:none}
 .variant-row input:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
 .link-btn{background:none;border:0;padding:6px 0;color:#b4332e;font-size:12px;font-weight:700;text-decoration:underline}
 .seller-advanced{border:1px dashed #cfe0da;border-radius:12px;padding:10px 12px;background:#fafdfc}
 .seller-advanced summary{cursor:pointer;font-size:13px;font-weight:700;color:#35564b}
 .seller-advanced[open] summary{margin-bottom:8px}
-.seller-success{text-align:center;padding:22px 6px}
+.seller-success{text-align:center}
 .seller-success .form{text-align:left}
 .seller-success-ico{width:62px;height:62px;border-radius:50%;background:#e6f4f1;color:#0f766e;font-size:32px;font-weight:900;display:grid;place-items:center;margin:0 auto 12px}
 .sp-noimg{width:64px;height:64px;border-radius:10px;background:#f2f8f4;display:grid;place-items:center;font-size:24px}
-.seller-product-row.variant-card{grid-template-columns:minmax(0,1fr)!important}
+.seller-product-row.variant-card{grid-template-columns:minmax(0,1fr) !important}
 .upload-preview{display:inline-block;width:96px;height:96px;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin:8px 8px 0 0;background:#f7faf8}
 .image-upload-tip{background:#f0faf4;border:1px solid #d7efe0;border-radius:10px;padding:9px;font-size:12px;color:#356348;margin-top:8px}
 .seller-match-list{display:grid;gap:6px;margin-top:6px}
@@ -138,40 +153,211 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .seller-match-option span{font-size:12px;color:#66756d;margin-top:3px}
 .ss-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:#173b29;color:#fff;padding:11px 16px;border-radius:12px;z-index:99999;opacity:0;pointer-events:none;transition:.18s;max-width:calc(100vw - 24px);font-size:14px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
 .ss-toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:600px){#sellerContent{padding:14px 12px}.seller-product-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:9px;align-items:center}.seller-product-row img{width:56px;height:56px;object-fit:contain}.sp-noimg{width:56px;height:56px}.sp-actions{grid-column:1/-1;display:flex;gap:8px;width:100%}.sp-actions .btn{flex:1;padding:9px 6px}}
-.st-approved{color:#0f766e;font-weight:700}.st-pending{color:#946100;font-weight:700}.st-rejected{color:#a22d2d;font-weight:700}
+@media(max-width:600px){
+  #sellerContent{padding:14px 12px}
+  .seller-product-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:9px;align-items:center}
+  .seller-product-row img{width:56px;height:56px;object-fit:contain}
+  .sp-noimg{width:56px;height:56px}
+  .sp-actions{grid-column:1/-1;display:flex;gap:8px;width:100%}
+  .sp-actions .btn{flex:1;padding:9px 6px}
+}
+.st-approved{color:#0f766e;font-weight:700}
+.st-pending{color:#946100;font-weight:700}
+.st-rejected{color:#a22d2d;font-weight:700}
 .form-step{display:flex;align-items:center;margin:10px 0 0;font-size:15px}
 .variant-rows .variant-row:only-child .link-btn{display:none}
 body.orders-open{background:#f3f7f5}
 body.orders-open .top{display:none}
 body.orders-open .seller-page-wrap{max-width:none;margin:0;padding:0}
 body.orders-open #sellerContent{border:0;border-radius:0;padding:0;background:#f3f7f5;min-height:100dvh}
-
-.stock-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
-.stock-metric{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px;min-width:0}
-.stock-metric b{display:block;font-size:20px;color:var(--g)}
-.stock-metric span{font-size:11px;color:var(--muted);font-weight:700}
+.stock-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+.stock-metric{min-width:0}
+.stock-metric b{display:block}
+.stock-metric span{font-size:11px;font-weight:700}
 .stock-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .stock-tools select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff}
-.stock-status{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;background:#e8f6ed;color:#14723e}
-.stock-status.low{background:#fff4d9;color:#946100}
-.stock-status.out{background:#fde9e9;color:#a22d2d}
+.stock-status{display:inline-flex;align-items:center;border-radius:99px;font-weight:800}
 .variant-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
 .variant-options .seller-switch{margin:0}
 .variant-row .variant-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stock-threshold{background:#f5faf7;border:1px solid #dceae2;border-radius:12px;padding:10px}.seller-delivery-setting{display:flex!important;gap:12px;align-items:flex-start;padding:12px;border:1px solid #f2c7c7;border-radius:14px;background:#fff6f6;cursor:pointer}.form .seller-delivery-setting input{width:20px;height:20px;margin:2px 0 0;accent-color:#b42318;flex:0 0 20px}.seller-delivery-setting b{display:block;font-size:14px;color:#8f1d18}.seller-delivery-setting small{display:block;font-size:12px;color:#765b5b;font-weight:500;margin-top:3px;line-height:1.45}
-@media(max-width:520px){.stock-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-tools{grid-template-columns:1fr}.variant-options{grid-template-columns:1fr}}
+.seller-delivery-setting{display:flex !important;gap:12px;align-items:flex-start;padding:12px;border:1px solid #f2c7c7;border-radius:14px;background:#fff6f6;cursor:pointer}
+.form .seller-delivery-setting input{width:20px;height:20px;margin:2px 0 0;accent-color:#b42318;flex:0 0 20px}
+.seller-delivery-setting b{display:block;font-size:14px;color:#8f1d18}
+.seller-delivery-setting small{display:block;font-size:12px;color:#765b5b;font-weight:500;margin-top:3px;line-height:1.45}
+@media(max-width:520px){
+  .stock-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stock-tools{grid-template-columns:1fr}
+  .variant-options{grid-template-columns:1fr}
+}
+.seller-actions button{border-color:#dce9e2}
+.seller-shop-card{align-items:flex-start}
+.variant-stock-summary{display:grid;gap:5px;margin:7px 0;max-width:100%}
+.variant-stock-summary>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;padding:6px 8px;border:1px solid #e6eee8}
+.variant-stock-summary>div>span{font-size:11px;font-weight:700;overflow-wrap:anywhere;color:#35564b}
+.variant-stock-summary>div>small{grid-column:1/-1;font-size:10px;color:#75847b}
+.variant-stock-summary .stock-status{font-size:9px;padding:3px 6px}
+@media(max-width:420px){
+  .seller-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .variant-stock-summary>div{grid-template-columns:1fr}
+  .variant-stock-summary .stock-status{justify-self:start}
+}
+/* ShopSathi wordmark: one consistent font, blue Shop + orange Sathi */
+.brand .brand-wordmark{display:inline-flex;align-items:center;gap:0;font-family:Inter,Arial,sans-serif;font-size:inherit;font-weight:900;letter-spacing:-.6px;line-height:1.1;white-space:nowrap}
+.brand .brand-wordmark .brand-shop{color:#1456b8 !important}
+.brand .brand-wordmark .brand-sathi{color:#f07818 !important}
+@media (max-width:520px){
+  .header{flex-wrap:wrap;row-gap:8px;padding:10px 0}
+  .brand{font-size:18px;gap:6px;min-width:0}
+  .brand-logo{width:34px;height:34px}
+  .brand small{font-size:10px;padding:2px 5px}
+  .header>.btn.light{padding:8px 10px;font-size:12px;min-height:0}
+  .ss-language-wrap{padding:4px 6px}
+  .ss-language-wrap select{max-width:76px;font-size:11px}
+  .seller-actions{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px}
+  .seller-actions button:last-child:nth-child(odd){grid-column:1/-1}
+}
+.ss-language-wrap{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #dce9e0;border-radius:11px;background:#fff;color:#24543c;font-size:12px;flex-shrink:0}
+.ss-language-wrap select{border:0;background:transparent;color:inherit;font:700 12px Inter,"Noto Sans Devanagari",sans-serif;outline:none;max-width:90px;cursor:pointer}
+body{background:radial-gradient(ellipse at 12% 0%,#e6f3ef 0,transparent 34%),#f4f7f6;color:var(--ink)}
+.top{border-bottom-color:#dfe9e4}
+.brand{letter-spacing:-1px}
+.brand small{font-size:10px;letter-spacing:.13em}
+/* Dashboard: calm light surface like the supplied reference */
+.seller-hero{position:relative;overflow:hidden}
+.seller-hero:after{content:"";position:absolute;width:230px;height:230px;right:-70px;top:-110px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08;pointer-events:none}
+.seller-stat{border-color:#ffffff32}
+.seller-actions button{position:relative;transition:border-color .16s,box-shadow .16s,transform .16s}
+.seller-section{border-color:#e3ece7}
+.seller-section h3{letter-spacing:-.2px}
+.seller-notification-section{grid-template-columns:minmax(0,1fr) minmax(210px,280px);align-items:center;gap:3px 18px}
+.seller-notification-section h3{margin:0}
+.seller-notification-section p{grid-column:1}
+.seller-notification-section .seller-push-btn{grid-column:2;grid-row:1/3}
+.page-title-row{border-bottom:1px solid #e8efeb;margin-bottom:12px}
+.seller-product-search,.stock-tools select,.form input,.form select,.form textarea{border-color:#dce8e2;border-radius:13px}
+.seller-product-search:focus,.stock-tools select:focus{outline:0;border-color:#72b9a7;box-shadow:0 0 0 3px #087f7315}
+.stock-metric{border-color:#e2ebe6}
+.stock-metric b{letter-spacing:-.5px}
+.seller-product-row{border-color:#e3ece7}
+.seller-order-card{border-color:#e1ebe5;border-radius:18px;box-shadow:0 4px 14px rgba(20,60,45,.04);content-visibility:auto;contain-intrinsic-size:380px}
+.seller-shop-card{border-color:#e2ebe6}
+@media(max-width:700px){
+  #sellerContent{border-radius:18px}
+  .seller-notification-section{grid-template-columns:1fr;gap:8px}
+  .seller-notification-section p{grid-column:1}
+  .seller-notification-section .seller-push-btn{grid-column:1;grid-row:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto !important;transition:none !important;animation:none !important}
+}
+/* ShopSathi Seller UI refresh — presentation only; existing features and handlers stay unchanged */
+:root{--g:#159b72;--gd:#117b5d;--ink:#18252d;--muted:#687780;--line:#e3e9ed;--bg:#f5f8fa;--mint:#eaf7f1;--blue:#2868df}
+html,body{background:var(--bg);color:var(--ink)}
+body{letter-spacing:-.012em}
+.top{background:rgba(255,255,255,.97);border-bottom:1px solid #e8edf0;box-shadow:0 2px 12px rgba(22,42,55,.045);backdrop-filter:none;-webkit-backdrop-filter:none}
+.wrap{max-width:1080px}
+.header{min-height:62px;padding:10px 0}
+.brand{font-size:21px;color:#172b35}
+.brand span{color:var(--g)}
+.brand small{background:#e7f6ef;color:#147653;border:1px solid #ccebdd}
+.seller-page-wrap{max-width:980px;margin:14px auto;padding:0 12px 26px}
+#sellerContent{background:transparent;border:0;border-radius:0;padding:10px 0;box-shadow:none;min-height:55vh}
+.seller-dashboard{gap:14px;padding:0}
+.seller-hero{color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 3px 12px rgba(25,48,61,.055)}
+.seller-hero:after{display:none}
+.seller-hero small{color:#73828a;opacity:1;font-size:10px;font-weight:800;letter-spacing:.13em}
+.seller-hero h2{font-size:21px;line-height:1.25;color:#172832;margin:5px 0 6px;letter-spacing:-.55px}
+.seller-hero>div[style*="opacity"]{color:#718089 !important;font-size:13px}
+.seller-stats{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.seller-stat{background:#f8fafb;border:1px solid #e8edf0;border-radius:13px;padding:12px;color:var(--ink)}
+.seller-stat strong{font-size:23px;color:#172832;letter-spacing:-.5px}
+.seller-stat span{font-size:11px;color:#6d7b83;opacity:1}
+.seller-add-cta{min-height:48px;border-radius:12px;background:var(--blue);box-shadow:0 4px 12px rgba(40,104,223,.16)}
+.seller-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.seller-actions button{min-height:58px;padding:11px 10px;border:1px solid #e1e8ec;border-radius:13px;background:#fff;color:#263943;box-shadow:0 2px 8px rgba(25,48,61,.035);font-size:13px;font-weight:750;display:flex;align-items:center;justify-content:flex-start;flex-direction:row;gap:8px}
+.seller-actions button:hover{border-color:#b9d9cd;background:#fbfefc;box-shadow:0 3px 10px rgba(25,48,61,.06);transform:none}
+.seller-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 2px 9px rgba(25,48,61,.035)}
+.seller-section h3{font-size:15px;color:#1c303a;margin:0 0 7px}
+.seller-section .status{color:#72818a}
+.seller-notification-section{display:block;background:#fff;border-color:#dce9e4}
+.seller-notification-section p{margin:5px 0 12px}
+.seller-notification-section .seller-push-btn{width:100%;min-height:44px;border-radius:11px}
+.seller-push-btn.is-disabled{background:#f7faf9;border-color:#dce7e2;color:#38564b}
+.seller-push-btn.is-enabled{background:#e8f7ef;border-color:#b8e4ca;color:#137347}
+.seller-shop-card{background:#fff;border:1px solid #e6ecef;border-radius:13px;padding:13px}
+.page-title-row{border:0;padding:5px 0 12px;margin:0 0 10px;gap:10px}
+.page-title-row h3{font-size:19px;color:#192d37;letter-spacing:-.45px}
+.page-title-row .btn{min-height:40px;border-radius:11px}
+.seller-product-search,.stock-tools select{background:#fff;border:1px solid #e1e8ec;border-radius:12px;min-height:44px}
+.stock-metrics{gap:8px}
+.stock-metric{border:1px solid #e3e9ed;border-radius:13px;background:#fff;padding:12px;box-shadow:0 2px 8px rgba(25,48,61,.025)}
+.stock-metric b{font-size:21px;color:#1d3540}
+.stock-metric span{color:#73818a}
+.seller-product-row{background:#fff;border:1px solid #e1e8ec;border-radius:15px;padding:12px;margin:9px 0;box-shadow:0 2px 8px rgba(25,48,61,.035);content-visibility:auto;contain-intrinsic-size:100px}
+.seller-product-row img{border:1px solid #e8edef;border-radius:10px;background:#f7f9fa;object-fit:contain}
+.seller-product-row .sp-info b{color:#1c303a;font-size:14px;line-height:1.35}
+.seller-product-row .status,.seller-product-row small{color:#718089}
+.seller-product-row .sp-actions .btn{border-radius:10px}
+.stock-status{font-size:10px;padding:5px 9px;background:#e8f7ef;color:#14764b}
+.stock-status.low{background:#fff3d9;color:#99620b}
+.stock-status.out{background:#fdeaea;color:#a83232}
+.variant-stock-summary>div{background:#f9fbfc;border-color:#e8edef;border-radius:9px}
+/* Product edit / variant editor: reference-like white cards and clear controls */
+#sellerContent>.seller-product-row:not(.variant-card){padding:13px;border-radius:15px;align-items:center}
+#sellerContent>.seller-product-row:not(.variant-card) .sp-info b{font-size:16px}
+#sellerContent>.notice{border-radius:11px;border-color:#e4ebef;background:#f7fafc;color:#64737c}
+#sellerContent>.form{background:#fff;border:1px solid #e2e9ed;border-radius:16px;padding:15px;gap:13px;box-shadow:0 2px 9px rgba(25,48,61,.03)}
+.form label{color:#344a55;font-size:13px}
+.form input,.form select,.form textarea,.variant-row input{border:1px solid #dce5e9;border-radius:10px;background:#fff;min-height:43px;padding:11px 12px;color:#1b303a}
+.form input:focus,.form select:focus,.form textarea:focus,.variant-row input:focus{border-color:#80bba8;box-shadow:0 0 0 3px rgba(21,155,114,.10)}
+.seller-switch{background:#f5faf8;border-color:#dcebe4;border-radius:11px}
+.variant-row{background:#fff;border:1px solid #e1e8ec;border-radius:13px;padding:13px;gap:11px;box-shadow:0 2px 7px rgba(25,48,61,.025)}
+.variant-row-head{padding-bottom:8px;border-bottom:1px solid #edf1f3}
+.variant-row-head b{color:#203640;font-size:14px}
+.variant-row label{color:#536771;font-size:12px}
+.variant-row input{margin-top:5px}
+.stock-threshold{background:#f7faf9 !important;border:1px solid #e4ece8 !important;border-radius:11px;padding:10px !important}
+.btn{border-radius:11px;font-weight:750;transition:background .15s,border-color .15s,box-shadow .15s}
+.green{background:var(--blue);box-shadow:0 4px 11px rgba(40,104,223,.15)}
+.green:hover{background:#1f59c5}
+.light{background:#fff;border:1px solid #dfe7eb;color:#344a55}
+.light:hover{background:#f7fafb}
+.seller-submit{min-height:46px}
+.seller-success{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.ss-toast{box-shadow:0 8px 24px rgba(15,35,45,.18)}
+@media(max-width:700px){
+  .seller-page-wrap{margin:8px auto;padding:0 10px 20px}
+  #sellerContent{padding:6px 0}
+  .seller-hero{padding:15px;border-radius:15px}
+  .seller-hero h2{font-size:19px}
+  .seller-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seller-stat{padding:10px}
+  .seller-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .seller-actions button{min-height:54px;padding:9px 8px;font-size:12px}
+  .seller-section{padding:13px}
+  .page-title-row h3{font-size:18px}
+  .seller-product-row{border-radius:13px;padding:11px}
+  .stock-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .variant-row{padding:11px}
+}
+@media(max-width:380px){
+  .seller-actions button{font-size:11px;gap:5px}
+  .seller-product-row .sp-actions .btn{font-size:11px;padding:8px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.seller-actions button{transition:none}
+}
 </style>
-<style>.ss-language-wrap{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #dce9e0;border-radius:11px;background:#fff;color:#24543c;font-size:12px;flex-shrink:0}.ss-language-wrap select{border:0;background:transparent;color:inherit;font:700 12px Inter,"Noto Sans Devanagari",sans-serif;outline:none;max-width:90px;cursor:pointer}</style></head><body><div id="sellerToast" class="ss-toast" role="status" aria-live="polite"></div><header class="top"><div class="wrap header"><div class="brand">🛍 Shop<span>Sathi</span><small>SELLER</small></div><a class="btn light" href="./index.html">Customer Website</a></div></header><main class="seller-page-wrap"><div id="sellerContent"><div class="empty">Loading Seller Center…</div></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+</head><body><div id="sellerToast" class="ss-toast" role="status" aria-live="polite"></div><header class="top"><div class="wrap header"><div class="brand"><img class="brand-logo" src="shopsathi-icon-192.png" alt="ShopSathi logo"><span class="brand-wordmark"><span class="brand-shop">Shop</span><span class="brand-sathi">Sathi</span></span><small>SELLER</small></div><a class="btn light" href="./index.html">Customer Website</a></div></header><main class="seller-page-wrap"><div id="sellerContent"><div class="empty">Loading Seller Center…</div></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 // ShopSathi Seller Center (separate page, shared Supabase auth storage)
-const SUPABASE_URL='https://gooscpeznchqkowvimdo.supabase.co';const SUPABASE_ANON_KEY='sb_publishable_ycYEaPx6KQvoHMShbx_xeQ_SmYUl3Bl';
+
 const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[c]))}
-function money(v){return '₹'+Number(v||0).toLocaleString('en-IN')}
+
+
 // ===== Navigation =====
 let sellerNavReady=false,sellerNavPages=[],sellerOrderPollTimer=null,sellerLastOrderIds=new Set(),sellerBackTapAt=0,sellerCurrentIndex=0;
 function paintSellerPage(html){let isOrders=html.includes('seller-orders-page');if(!isOrders&&sellerOrderPollTimer){clearInterval(sellerOrderPollTimer);sellerOrderPollTimer=null}document.body.classList.toggle('orders-open',isOrders);document.getElementById('sellerContent').innerHTML=html;window.scrollTo(0,0)}
-function initSellerBackNav(){if(sellerNavReady)return;sellerNavReady=true;sellerNavPages=[];sellerCurrentIndex=0;history.replaceState({sellerNav:true,index:0},'');window.addEventListener('popstate',e=>{let idx=e.state&&e.state.sellerNav?Number(e.state.index)||0:0;if(idx===0&&sellerNavPages[sellerCurrentIndex-1]?.includes('seller-dashboard')){let now=Date.now();if(now-sellerBackTapAt<2200){window.location.href='./index.html';return}sellerBackTapAt=now;history.pushState({sellerNav:true,index:sellerCurrentIndex},'');sellerToast('Press Back again to exit Seller Center.');return}sellerCurrentIndex=idx;if(idx>0&&sellerNavPages[idx-1])paintSellerPage(sellerNavPages[idx-1]);else sellerEntry()})}
+function initSellerBackNav(){if(sellerNavReady)return;sellerNavReady=true;sellerNavPages=[];sellerCurrentIndex=0;history.replaceState({sellerNav:true,index:0},'');window.addEventListener('popstate',e=>{let idx=e.state&&e.state.sellerNav?Number(e.state.index)||0:0;if(idx===0&&sellerNavPages[sellerCurrentIndex-1]?.includes('seller-dashboard')){let now=Date.now();if(now-sellerBackTapAt<2200){window.location.href='./index.html';return}sellerBackTapAt=now;history.pushState({sellerNav:true,index:sellerCurrentIndex},'');sellerToast('Press Back again to exit Seller Center.');return}sellerCurrentIndex=idx;if(idx>0&&sellerNavPages[idx-1]){let previous=sellerNavPages[idx-1];paintSellerPage(previous);if(previous.includes('id=\"sellerProductList\"'))refreshSellerProductsInPlace()}else sellerEntry()})}
 function setSellerPage(html){initSellerBackNav();sellerNavPages=sellerNavPages.slice(0,sellerCurrentIndex);sellerNavPages.push(html);sellerCurrentIndex=sellerNavPages.length;history.pushState({sellerNav:true,index:sellerCurrentIndex},'');paintSellerPage(html)}
 function sellerGoBack(){if(sellerCurrentIndex>1){history.back();return}sellerForm()}
 function sellerEntry(){initSellerBackNav();if(!sb){paintSellerPage('<div class="empty">Unable to load Seller Center. Please check your internet connection and refresh the page.</div>');return}sb.auth.getUser().then(({data:{user}})=>user?sellerForm():authHome())}
@@ -185,28 +371,49 @@ async function sellerForm(){
   let {data:shops,error:shopErr}=await sb.from('shops').select('id,shop_name,status').eq('owner_id',user.id);
   if(shopErr)return sellerToast(shopErr.message);
   shops=shops||[];let approved=shops.filter(s=>s.status==='approved'),stLabel={approved:'Approved ✓',pending:'Pending Approval',rejected:'Rejected'};
-  let statuses=shops.map(s=>`<div class="seller-shop-card"><div><b>${esc(s.shop_name)}</b><div class="status st-${esc(s.status)}">${esc(stLabel[s.status]||s.status)}</div></div><button class="btn light" onclick="editSellerShop('${s.id}')">✏️ Edit</button></div>`).join('');
+  let statuses=shops.map(s=>`<div class="seller-shop-card"><div><b>${esc(s.shop_name)}</b><div class="status st-${esc(s.status)}">${esc(stLabel[s.status]||s.status)}</div><small class="status">Shop details are managed by Admin.</small></div></div>`).join('');
   let registerForm=`<section class="seller-section"><h3>Register Your Shop</h3><div class="form"><label>Shop Name *<input id="shopName" placeholder="Enter your shop name"></label><label>Shop Description<textarea id="shopDesc" placeholder="Describe your shop and the products you offer"></textarea></label><label>Phone Number *<input id="shopPhone" inputmode="tel"></label><label>Address *<input id="shopAddress"></label><label>City *<input id="shopCity"></label><label>Seller PIN Code *<input id="shopPincode" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN code"></label><button class="btn green seller-submit" onclick="createShop()">Submit shop for approval</button></div></section>`;
-  setSellerPage(`<div class="seller-dashboard"><section class="seller-hero"><small>SELLER CENTER</small><h2>Welcome Back 👋</h2><div style="opacity:.88;overflow-wrap:anywhere">${esc(user.email||'Seller account')}</div><div class="seller-stats"><div class="seller-stat"><strong>${shops.length}</strong><span>Registered Shops</span></div><div class="seller-stat"><strong>${approved.length}</strong><span>Approved Shops</span></div></div></section>${approved.length?`<button class="btn green seller-submit seller-add-cta" onclick="addProductPage()">➕ Add New Product</button>`:(shops.length?`<div class="notice">You can add products once your shop is approved by the administrator.</div>`:'')}<div class="seller-actions"><button class="btn light" onclick="myProducts()">📦 My Products</button><button class="btn light" onclick="sellerOrders()">🧾 Orders</button><button class="btn light" onclick="sellerReviews()">⭐ Shop Ratings</button></div>${shops.length?`<section class="seller-section"><h3>Your Shop</h3>${statuses}</section>`:registerForm}<button class="btn light seller-submit" onclick="logout()">Logout</button></div>`)
+  setSellerPage(`<div class="seller-dashboard"><section class="seller-hero"><small>SELLER CENTER</small><h2>Welcome Back</h2><div style="opacity:.88;overflow-wrap:anywhere">${esc(user.email||'Seller account')}</div><div class="seller-stats"><div class="seller-stat"><strong>${shops.length}</strong><span>Registered Shops</span></div><div class="seller-stat"><strong>${approved.length}</strong><span>Approved Shops</span></div></div></section>${approved.length?`<button class="btn green seller-submit seller-add-cta" onclick="addProductPage()">➕ Add New Product</button>`:(shops.length?`<div class="notice">You can add products once your shop is approved by the administrator.</div>`:'')}<div class="seller-actions"><button class="btn light" onclick="myProducts()">📦 My Products</button><button class="btn light" onclick="myProducts('stock')">📊 Stock Management</button><button class="btn light" onclick="sellerOrders()">🧾 Orders</button><button class="btn light" onclick="sellerReviews()">⭐ Shop Ratings</button><button class="btn light" onclick="sellerDeliverySettings()">🚚 Delivery Time & PINs</button></div><section class="seller-section seller-notification-section"><h3>Order Notifications</h3><p class="status">Enable phone notifications to receive new order alerts, even when Seller Center is not open.</p><button type="button" id="sellerPushToggle" class="btn seller-push-btn is-disabled" onclick="enableSellerPush(false)">Enable Order Notifications</button></section>${shops.length?`<section class="seller-section"><h3>Your Shop</h3>${statuses}</section>`:registerForm}<button class="btn light seller-submit" onclick="logout()">Logout</button></div>`);refreshSellerPushButton()
 }
 // ===== My Products =====
-async function myProducts(){
+async function myProducts(view='products'){
   let {data:{user},error:ue}=await sb.auth.getUser();if(ue||!user)return sellerEntry();
   let {data:shops,error:se}=await sb.from('shops').select('id,shop_name,status').eq('owner_id',user.id);if(se)return sellerToast(se.message);
   let approved=(shops||[]).filter(s=>s.status==='approved');
   if(!approved.length){setSellerPage('<h3>My Products</h3><div class="notice">You can manage products once your shop is approved.</div><button class="btn light" onclick="sellerForm()">Back to Dashboard</button>');return}
   let {data:rows,error}=await sb.from('shop_products').select('id,shop_id,mrp,selling_price,stock_qty,active,home_delivery_enabled,product_id,low_stock_threshold,products(id,name,brand,size,description,image_url,images,category_id)').in('shop_id',approved.map(s=>s.id)).order('updated_at',{ascending:false});
   if(error)return sellerToast('Unable to load products: '+error.message);
-  window.sellerProductRows=rows||[];window.sellerProductShops=shops||[];
-  setSellerPage(`<div class="page-title-row"><button class="btn light" onclick="sellerGoBack()" aria-label="Back">←</button><h3>My Products</h3><button class="btn green" style="margin-left:auto" onclick="addProductPage()">➕ Add</button></div><div id="sellerStockMetrics" class="stock-metrics"></div><input id="sellerProductSearch" class="seller-product-search" placeholder="🔎 Search by product name" oninput="filterSellerProducts()"><div class="stock-tools"><select id="sellerStockFilter" onchange="filterSellerProducts()"><option value="all">All products</option><option value="instock">In Stock</option><option value="low">Low Stock</option><option value="out">Out of Stock</option><option value="hidden">Hidden</option></select><select id="sellerProductSort" onchange="filterSellerProducts()"><option value="recent">Recently updated</option><option value="stock-low">Stock: Low to High</option><option value="stock-high">Stock: High to Low</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></div><div id="sellerProductList"></div>`);
+  let listingRows=rows||[],listingIds=listingRows.map(r=>r.id),variantRows=[];
+  if(listingIds.length){let {data:vr,error:vre}=await sb.from('shop_product_variants').select('id,shop_product_id,colour,size,stock_qty,low_stock_threshold,active').in('shop_product_id',listingIds);if(vre)return sellerToast('Unable to load variant stock: '+vre.message);variantRows=vr||[]}
+  const variantsByListing=new Map();for(const v of variantRows){let group=variantsByListing.get(v.shop_product_id);if(!group)variantsByListing.set(v.shop_product_id,group=[]);group.push(v)}
+  window.sellerProductRows=listingRows.map(r=>({...r,_variants:variantsByListing.get(r.id)||[]}));window.sellerProductShops=shops||[];
+  setSellerPage(`<div class="page-title-row"><button class="btn light" onclick="sellerGoBack()" aria-label="Back">←</button><h3>${view==='stock'?'Stock Management':'My Products'}</h3><button class="btn green" style="margin-left:auto" onclick="addProductPage()">➕ Add</button></div><div id="sellerStockMetrics" class="stock-metrics"></div><input id="sellerProductSearch" class="seller-product-search" placeholder="🔎 Search by product name" oninput="filterSellerProducts()"><div class="stock-tools"><select id="sellerStockFilter" onchange="filterSellerProducts()"><option value="all">All products</option><option value="instock">In Stock</option><option value="low">Low Stock</option><option value="out">Out of Stock</option><option value="hidden">Hidden</option></select><select id="sellerProductSort" onchange="filterSellerProducts()"><option value="recent">Recently updated</option><option value="stock-low">Stock: Low to High</option><option value="stock-high">Stock: High to Low</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select></div><div id="sellerProductList"></div>`);
   renderSellerProducts('')
 }
+function sellerProductTotalStock(p){
+  let active=(p._variants||[]).filter(v=>v.active);
+  return active.length?active.reduce((n,v)=>n+Math.max(0,Number(v.stock_qty||0)),0):Number(p.stock_qty||0);
+}
+function sellerVariantState(v){let qty=Number(v.stock_qty||0),limit=Math.max(0,Number(v.low_stock_threshold??5));return qty<=0?'out':qty<=limit?'low':'instock'}
 function sellerStockState(p){
-  let qty=Number(p.stock_qty||0),limit=Math.max(0,Number(p.low_stock_threshold??5));
-  return qty<=0?'out':(qty<=limit?'low':'instock');
+  let active=(p._variants||[]).filter(v=>v.active);
+  if(!active.length)return sellerVariantState({stock_qty:p.stock_qty,low_stock_threshold:p.low_stock_threshold});
+  if(active.every(v=>Number(v.stock_qty||0)<=0))return 'out';
+  return active.some(v=>sellerVariantState(v)!=='instock')?'low':'instock';
+}
+function sellerVariantStockSummary(p){let active=(p._variants||[]).filter(v=>v.active);if(!active.length)return '';return `<div class="variant-stock-summary">${active.map(v=>{let state=sellerVariantState(v),name=[v.colour,v.size].filter(Boolean).join(' · ')||'Variant';let label=state==='out'?'Out of stock':state==='low'?'Low stock':'In stock';return `<div><span>${esc(name)}</span><b class="stock-status ${state}">${Number(v.stock_qty||0)} · ${label}</b><small>Alert at ${Number(v.low_stock_threshold??5)} or below</small></div>`}).join('')}</div>`}
+async function refreshSellerProductsInPlace(){
+  if(!document.getElementById('sellerProductList'))return;
+  let {data:{user},error:ue}=await sb.auth.getUser();if(ue||!user)return;
+  let {data:shops,error:se}=await sb.from('shops').select('id,shop_name,status').eq('owner_id',user.id);if(se)return sellerToast(se.message);
+  let approved=(shops||[]).filter(s=>s.status==='approved');if(!approved.length)return;
+  let {data:rows,error}=await sb.from('shop_products').select('id,shop_id,mrp,selling_price,stock_qty,active,home_delivery_enabled,product_id,low_stock_threshold,products(id,name,brand,size,description,image_url,images,category_id)').in('shop_id',approved.map(s=>s.id)).order('updated_at',{ascending:false});if(error)return sellerToast(error.message);
+  let ids=(rows||[]).map(r=>r.id),variants=[];if(ids.length){let {data,error:ve}=await sb.from('shop_product_variants').select('id,shop_product_id,colour,size,stock_qty,low_stock_threshold,active').in('shop_product_id',ids);if(ve)return sellerToast('Unable to refresh variant stock: '+ve.message);variants=data||[]}
+  const variantsByListing=new Map();for(const v of variants){let group=variantsByListing.get(v.shop_product_id);if(!group)variantsByListing.set(v.shop_product_id,group=[]);group.push(v)}
+  window.sellerProductRows=(rows||[]).map(r=>({...r,_variants:variantsByListing.get(r.id)||[]}));window.sellerProductShops=shops||[];renderSellerProducts(document.getElementById('sellerProductSearch')?.value||'');
 }
 function renderSellerProducts(query=''){
-  let rows=(window.sellerProductRows||[]).slice(),shops=window.sellerProductShops||[],q=query.trim().toLowerCase();
+  let rows=(window.sellerProductRows||[]).slice(),shops=window.sellerProductShops||[],shopNames=new Map(shops.map(sh=>[sh.id,sh.shop_name])),q=query.trim().toLowerCase();
   let counts={all:rows.length,instock:0,low:0,out:0,hidden:0};
   rows.forEach(p=>{if(!p.active)counts.hidden++;else counts[sellerStockState(p)]++});
   let metrics=document.getElementById('sellerStockMetrics');
@@ -219,13 +426,13 @@ function renderSellerProducts(query=''){
     if(!p.active)return false;
     return filter==='all'||sellerStockState(p)===filter;
   });
-  filtered.sort((a,b)=>sort==='stock-low'?Number(a.stock_qty)-Number(b.stock_qty):sort==='stock-high'?Number(b.stock_qty)-Number(a.stock_qty):sort==='price-low'?Number(a.selling_price)-Number(b.selling_price):sort==='price-high'?Number(b.selling_price)-Number(a.selling_price):(b.active?1:0)-(a.active?1:0));
+  filtered.sort((a,b)=>sort==='stock-low'?sellerProductTotalStock(a)-sellerProductTotalStock(b):sort==='stock-high'?sellerProductTotalStock(b)-sellerProductTotalStock(a):sort==='price-low'?Number(a.selling_price)-Number(b.selling_price):sort==='price-high'?Number(b.selling_price)-Number(a.selling_price):(b.active?1:0)-(a.active?1:0));
   let box=document.getElementById('sellerProductList');if(!box)return;
   box.innerHTML=filtered.length?filtered.map(p=>{
-    let prod=p.products||{},image=(Array.isArray(prod.images)&&prod.images[0])||prod.image_url||'',state=sellerStockState(p),qty=Number(p.stock_qty||0);
+    let prod=p.products||{},image=(Array.isArray(prod.images)&&prod.images[0])||prod.image_url||'',state=sellerStockState(p),qty=sellerProductTotalStock(p),hasVariants=(p._variants||[]).some(v=>v.active);
     let status=!p.active?'Hidden':state==='out'?'Out of Stock':state==='low'?'Low Stock':'In Stock';
-    let actions=p.active?`<button class="btn green" onclick="editSellerProduct('${p.id}')">Price &amp; Stock</button><button class="btn light" onclick="manageSellerVariants('${p.id}')">Variants</button><button class="btn light" onclick="deleteSellerProduct('${p.id}')">Hide</button>`:`<button class="btn green" onclick="restoreSellerProduct('${p.id}')">Show again</button>`;
-    return `<div class="seller-product-row" ${p.active?'':'style="opacity:.78"'}>${image?`<img src="${esc(image)}" loading="lazy" alt="">`:`<div class="sp-noimg">🛒</div>`}<div class="sp-info"><b>${esc(prod.name||'Product')}</b><div class="status">${esc(prod.size||'')}${prod.size?' · ':''}${esc((shops.find(sh=>sh.id===p.shop_id)?.shop_name)||'Shop')}</div><div style="margin-top:5px"><span class="stock-status ${p.active?state:''}">${status}</span> <small>Stock ${qty} · Low limit ${Number(p.low_stock_threshold??5)}</small></div><small>${money(p.selling_price)} · MRP ${money(p.mrp)}</small></div><div class="sp-actions">${actions}</div></div>`
+    let actions=p.active?`<button class="btn green" onclick="editSellerProduct('${p.id}')">Edit Price/Stock</button><button class="btn light" onclick="manageSellerVariants('${p.id}')">Variants</button><button class="btn light" onclick="deleteSellerProduct('${p.id}')">Hide</button>`:`<button class="btn green" onclick="restoreSellerProduct('${p.id}')">Show again</button>`;
+    return `<div class="seller-product-row" ${p.active?'':'style="opacity:.78"'}>${image?`<img src="${esc(image)}" loading="lazy" alt="">`:`<div class="sp-noimg">🛒</div>`}<div class="sp-info"><b>${esc(prod.name||'Product')}</b><div class="status">${esc(prod.size||'')}${prod.size?' · ':''}${esc((shopNames.get(p.shop_id))||'Shop')}</div><div style="margin-top:5px"><span class="stock-status ${p.active?state:''}">${status}</span> <small>Total stock ${qty}${hasVariants?' · Variant-wise below':''}${!hasVariants?' · Alert limit '+Number(p.low_stock_threshold??5):''}</small></div>${sellerVariantStockSummary(p)}<small>${money(p.selling_price)} · MRP ${money(p.mrp)}</small></div><div class="sp-actions">${actions}</div></div>`
   }).join(''):`<div class="empty">${q?'No products found matching your search.':'No products found for this filter.'}</div>`;
 }
 async function restoreSellerProduct(id){let {error}=await sb.from('shop_products').update({active:true,updated_at:new Date().toISOString()}).eq('id',id);if(error)return sellerToast('Unable to restore product: '+error.message);sellerToast('This product is now visible to customers.');myProducts()}
@@ -236,7 +443,7 @@ async function editSellerProduct(id){
   let {count}=await sb.from('shop_product_variants').select('id',{count:'exact',head:true}).eq('shop_product_id',id).eq('active',true);
   let hasVar=(count||0)>0,p=data.products||{};window.sellerEditingProduct={...p,active:data.active};
   let img=((Array.isArray(p.images)&&p.images.length?p.images:(p.image_url?[p.image_url]:[]))[0])||'';
-  setSellerPage(`<div class="page-title-row"><button class="btn light" onclick="sellerGoBack()" aria-label="Back">←</button><h3>Price &amp; Stock</h3></div><div class="seller-product-row">${img?`<img src="${esc(img)}" alt="">`:`<div class="sp-noimg">🛒</div>`}<div class="sp-info"><b>${esc(p.name||'Product')}</b><div class="status">${[p.brand,p.size].filter(Boolean).map(esc).join(' · ')}</div></div></div><div class="notice">Only the administrator can update the product name, category, brand, size, description and photos.</div>${hasVar?`<div class="notice">This product has variants. Its price and stock are managed through the variants.</div>`:''}<div class="form"><div class="two-col"><label>MRP<input id="editMrp" type="number" inputmode="decimal" min="0" step="0.01" value="${data.mrp}" ${hasVar?'readonly':''}></label><label>Selling price<input id="editPrice" type="number" inputmode="decimal" min="0" step="0.01" value="${data.selling_price}" ${hasVar?'readonly':''}></label></div><label>Stock<input id="editStock" type="number" inputmode="numeric" min="0" step="1" value="${data.stock_qty}" ${hasVar?'readonly':''}></label><label class="stock-threshold">Low Stock Alert Limit<small>A Low Stock alert will appear when inventory reaches this quantity or falls below it.</small><input id="editLowStock" type="number" inputmode="numeric" min="0" step="1" value="${Number(data.low_stock_threshold??5)}"></label><label class="seller-delivery-setting"><input id="editHomeDelivery" type="checkbox" ${data.home_delivery_enabled!==false?'checked':''}><span><b>Home Delivery Available</b><small>When enabled, customers can choose Home Delivery. When disabled, only Store Pickup will be available.</small></span></label><button class="btn green seller-submit" onclick="saveSellerProduct('${id}','${data.product_id}')">Save</button>${hasVar?`<button class="btn light seller-submit" onclick="manageSellerVariants('${id}')">Manage Variants</button>`:''}<button class="btn light seller-submit" onclick="myProducts()">Cancel</button></div>`)
+  setSellerPage(`<div class="page-title-row"><button class="btn light" onclick="sellerGoBack()" aria-label="Back">←</button><h3>Price &amp; Stock</h3></div><div class="seller-product-row">${img?`<img src="${esc(img)}" alt="" loading="lazy" decoding="async">`:`<div class="sp-noimg">🛒</div>`}<div class="sp-info"><b>${esc(p.name||'Product')}</b><div class="status">${[p.brand,p.size].filter(Boolean).map(esc).join(' · ')}</div></div></div><div class="notice">Only the administrator can update the product name, category, brand, size, description and photos.</div>${hasVar?`<div class="notice">This product has variants. Its price and stock are managed through the variants.</div>`:''}<div class="form"><div class="two-col"><label>MRP<input id="editMrp" type="number" inputmode="decimal" min="0" step="0.01" value="${data.mrp}" ${hasVar?'readonly':''}></label><label>Selling price<input id="editPrice" type="number" inputmode="decimal" min="0" step="0.01" value="${data.selling_price}" ${hasVar?'readonly':''}></label></div><label>Stock<input id="editStock" type="number" inputmode="numeric" min="0" step="1" value="${data.stock_qty}" ${hasVar?'readonly':''}></label><label class="stock-threshold">Low Stock Alert Limit<small>A Low Stock alert will appear when inventory reaches this quantity or falls below it.</small><input id="editLowStock" type="number" inputmode="numeric" min="0" step="1" value="${Number(data.low_stock_threshold??5)}"></label><label class="seller-delivery-setting"><input id="editHomeDelivery" type="checkbox" ${data.home_delivery_enabled!==false?'checked':''}><span><b>Home Delivery Available</b><small>When enabled, customers can choose Home Delivery. When disabled, only Store Pickup will be available.</small></span></label><button class="btn green seller-submit" onclick="saveSellerProduct('${id}','${data.product_id}')">Save</button>${hasVar?`<button class="btn light seller-submit" onclick="manageSellerVariants('${id}')">Manage Variants</button>`:''}<button class="btn light seller-submit" onclick="myProducts()">Cancel</button></div>`)
 }
 async function saveSellerProduct(id,productId){
   let p=window.sellerEditingProduct||{},mrp=Number(document.getElementById('editMrp').value),price=Number(document.getElementById('editPrice').value),stock=Number(document.getElementById('editStock').value),low=Number(document.getElementById('editLowStock')?.value??5);
@@ -256,7 +463,7 @@ async function manageSellerVariants(listingId){
   let {data:rows,error:ve}=await sb.from('shop_product_variants').select('id,colour,size,sku,mrp,selling_price,stock_qty,active,images,low_stock_threshold').eq('shop_product_id',listingId).order('created_at');
   if(ve)return sellerToast('Variants are currently unavailable. Please contact the administrator.');
   window.sellerVariantRows=rows||[];window.sellerVariantProductName=listing.products?.name||'';
-  let cards=(rows||[]).map(v=>`<div class="seller-product-row variant-card"><div class="sp-info"><b>${esc([v.colour,v.size].filter(Boolean).join(' · ')||v.sku)}</b><div class="status">${v.active?(Number(v.stock_qty)>0?'Active':'Out of stock'):'Disabled'} · Stock ${v.stock_qty}</div><small>${money(v.selling_price)} · MRP ${money(v.mrp)}</small></div><div class="sp-actions"><button class="btn light" onclick="editSellerVariant('${v.id}','${listingId}')">Edit</button><button class="btn light" onclick="toggleSellerVariant('${v.id}',${!v.active},'${listingId}')">${v.active?'Disable':'Enable'}</button><button class="btn light" onclick="deleteSellerVariant('${v.id}','${listingId}')">Delete</button></div></div>`).join('');
+  let cards=(rows||[]).map(v=>`<div class="seller-product-row variant-card"><div class="sp-info"><b>${esc([v.colour,v.size].filter(Boolean).join(' · ')||v.sku)}</b><div class="status">${v.active?(sellerVariantState(v)==='out'?'Out of stock':sellerVariantState(v)==='low'?'Low stock':'In stock'):'Disabled'} · Stock ${v.stock_qty} · Alert at ${Number(v.low_stock_threshold??5)}</div><small>${money(v.selling_price)} · MRP ${money(v.mrp)}</small></div><div class="sp-actions"><button class="btn light" onclick="editSellerVariant('${v.id}','${listingId}')">Edit</button><button class="btn light" onclick="toggleSellerVariant('${v.id}',${!v.active},'${listingId}')">${v.active?'Disable':'Enable'}</button><button class="btn light" onclick="deleteSellerVariant('${v.id}','${listingId}')">Delete</button></div></div>`).join('');
   window.sellerVariantDimensionMode={colour:(rows||[]).some(v=>!!v.colour),size:(rows||[]).some(v=>!!v.size)};
   setSellerPage(`<div class="page-title-row"><button class="btn light" onclick="sellerGoBack()" aria-label="Back">←</button><h3>Variants · ${esc(listing.products?.name||'Product')}</h3></div><section class="seller-section"><h3 id="variantFormTop">Add a New Variant</h3><div class="notice">Add another colour or size option.</div><div class="form"><div class="variant-options"><label class="seller-switch"><input type="checkbox" id="manageUseColour" onchange="toggleManageVariantDimensions()"><span><b>Colour Variant</b><small>Select this option to offer colour choices.</small></span></label><label class="seller-switch"><input type="checkbox" id="manageUseSize" onchange="toggleManageVariantDimensions()"><span><b>Size Variant</b><small>Select this option to offer size or pack choices.</small></span></label></div><div class="two-col"><label id="manageColourWrap" hidden>Colour<input id="variantColour" placeholder="e.g. Black" autocomplete="off"></label><label id="manageSizeWrap" hidden>Size / Pack<input id="variantSize" placeholder="e.g. M, 500g" autocomplete="off"></label></div><div class="two-col"><label>MRP<input id="variantMrp" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to use the selling price" value="${listing.mrp??''}"></label><label>Selling price *<input id="variantPrice" type="number" inputmode="decimal" min="0" step="0.01" value="${listing.selling_price??''}"></label></div><label>Stock *<input id="variantStock" type="number" inputmode="numeric" min="0" step="1" placeholder="Enter available stock quantity"></label><label class="stock-threshold">Low Stock Alert Limit<input id="variantLowStock" type="number" inputmode="numeric" min="0" step="1" value="5"></label><label>Variant photos (optional, max 3)<input id="variantImageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple onchange="previewProductImages(this,'variantImagePreview')"><div id="variantImagePreview"></div></label><details class="seller-advanced" id="variantAdvanced"><summary>SKU (optional)</summary><label>SKU<input id="variantSku" placeholder="Leave blank to generate automatically" autocomplete="off"></label></details><button id="variantSaveBtn" class="btn green seller-submit" onclick="saveSellerVariant('${listingId}')">Save Variant</button><button id="variantCancelBtn" class="btn light seller-submit" hidden onclick="manageSellerVariants('${listingId}')">Cancel edit</button></div></section><section class="seller-section"><h3>Existing Variants (${(rows||[]).length})</h3>${cards||'<div class="empty">No variants have been added yet. This product will remain available as a standard listing.</div>'}</section>`);
   let mode=window.sellerVariantDimensionMode||{colour:true,size:true};let c=document.getElementById('manageUseColour'),z=document.getElementById('manageUseSize');if(c)c.checked=mode.colour;if(z)z.checked=mode.size;toggleManageVariantDimensions();
@@ -304,19 +511,38 @@ async function createShop(){
 let productMatchTimer=null,productMatchRequest=0;
 async function searchExistingProducts(){let name=document.getElementById('prodName')?.value.trim()||'',cat=document.getElementById('prodCategory')?.value||'',brand=document.getElementById('prodBrand')?.value.trim()||'',box=document.getElementById('prodMatchList');if(!box)return;clearTimeout(productMatchTimer);if(name.length<2){box.innerHTML='';return}let req=++productMatchRequest;productMatchTimer=setTimeout(async()=>{let q=sb.from('products').select('id,name,brand,size,description,category_id,image_url').ilike('name','%'+name.replace(/[%_]/g,'')+'%').limit(8);if(cat)q=q.eq('category_id',cat);if(brand)q=q.ilike('brand','%'+brand.replace(/[%_]/g,'')+'%');let {data,error}=await q;if(req!==productMatchRequest||!box.isConnected)return;if(error){box.innerHTML='';console.warn('Product match search:',error.message);return}let rows=data||[];box.innerHTML=rows.length?'<small class="status">Is this product already listed? Select it to avoid creating a duplicate.</small>'+rows.map((p,i)=>`<button type="button" class="seller-match-option" onclick="selectExistingProduct(${i})"><b>${esc(p.name)}</b><span>${esc(p.brand||'Brand not specified')} · ${esc(p.size||'Size not specified')}</span></button>`).join(''):'';window.sellerProductMatches=rows},220)}
 function selectExistingProduct(i){let p=(window.sellerProductMatches||[])[i];if(!p)return;window.sellerSelectedProduct=p;document.getElementById('prodName').value=p.name||'';document.getElementById('prodBrand').value=p.brand||'';document.getElementById('prodSize').value=p.size||'';document.getElementById('prodDesc').value=p.description||'';let cat=document.getElementById('prodCategory');if(p.category_id)cat.value=p.category_id;document.getElementById('prodMatchList').innerHTML='<small class="status">Existing product selected ✓ Please enter its price and stock details below.</small>'}
-function sellerSignupForm(){setSellerPage(`<h2>Seller Account &amp; Shop Registration</h2><div class="form"><label>Email *<input id="sellerRegEmail" type="email" autocomplete="username"></label><label>Password (6 characters) *<input id="sellerRegPass" type="password" maxlength="6" autocomplete="new-password"></label><label>Shop Name *<input id="shopName" placeholder="Enter your shop name"></label><label>Shop Description<textarea id="shopDesc"></textarea></label><label>Phone Number *<input id="shopPhone" inputmode="tel"></label><label>Address *<input id="shopAddress"></label><label>City *<input id="shopCity"></label><label>Seller PIN Code *<input id="shopPincode" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN code"></label><button class="btn green" onclick="sellerSignup()">Create Seller Account &amp; Submit Shop</button><button class="btn light" onclick="authHome()">Back to Sign In</button></div>`)}
-async function sellerSignup(){let email=document.getElementById('sellerRegEmail').value.trim(),password=document.getElementById('sellerRegPass').value,name=document.getElementById('shopName').value.trim();if(!email||password.length!==6||!name)return sellerToast('Please enter your email address, a password of exactly 6 characters and your shop name.');let {data,error}=await sb.auth.signUp({email,password,options:{data:{account_type:'seller',shop_name:name}}});if(error)return sellerToast(error.message);if(!data.session){sellerToast('Your seller account request has been submitted. Please verify your email, sign in and complete your shop registration.');authHome();return}await createShop()}
+function sellerSignupForm(){setSellerPage(`<h2>Seller Account &amp; Shop Registration</h2><div class="form"><label>Email *<input id="sellerRegEmail" type="email" autocomplete="username"></label><label>Password (6 characters) *<input id="sellerRegPass" type="password" maxlength="6" autocomplete="new-password"></label><label>Shop Name *<input id="signupShopName" placeholder="Enter your shop name"></label><label>Shop Description<textarea id="signupShopDesc"></textarea></label><label>Phone Number *<input id="signupShopPhone" inputmode="tel"></label><label>Address *<input id="signupShopAddress"></label><label>City *<input id="signupShopCity"></label><label>Seller PIN Code *<input id="signupShopPincode" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit PIN code"></label><button class="btn green" onclick="sellerSignup()">Create Seller Account &amp; Submit Shop</button><button class="btn light" onclick="authHome()">Back to Sign In</button></div>`)}
+async function sellerSignup(){let email=document.getElementById('sellerRegEmail').value.trim(),password=document.getElementById('sellerRegPass').value,name=document.getElementById('signupShopName').value.trim();if(!email||password.length!==6||!name)return sellerToast('Please enter your email address, a password of exactly 6 characters and your shop name.');let {data,error}=await sb.auth.signUp({email,password,options:{data:{account_type:'seller',shop_name:name}}});if(error)return sellerToast(error.message);if(!data.session){sellerToast('Your seller account request has been submitted. Please verify your email, sign in and complete your shop registration.');authHome();return}await createShop()}
 
 function authHome(){setSellerPage(`<h2>Seller Login</h2><div class=\"form\"><label>Email<input id=\"sellerEmail\" type=\"email\" autocomplete=\"username\"></label><label>Password<input id=\"sellerPass\" type=\"password\" autocomplete=\"current-password\" maxlength=\"6\" onkeydown=\"if(event.key===\'Enter\')sellerLogin()\"></label><button class=\"btn green\" onclick=\"sellerLogin()\">Seller Login</button><button class=\"btn light\" onclick=\"sellerSignupForm()\">Create Seller Account</button><a class=\"btn light\" href=\"./index.html\">← Customer website</a></div>`)}
 let sellerToastTimer;function sellerToast(message){let el=document.getElementById('sellerToast');if(!el)return;el.textContent=String(message||'');el.classList.add('show');clearTimeout(sellerToastTimer);sellerToastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
 function filterSellerProducts(){renderSellerProducts(document.getElementById('sellerProductSearch')?.value||'')}
-async function editSellerShop(id){let {data,error}=await sb.from('shops').select('id,shop_name,description,phone,address,city,state,status,pincode').eq('id',id).single();if(error)return sellerToast('Unable to load shop details: '+error.message);setSellerPage(`<h3>Edit Shop Details</h3><div class="form"><label>Shop Name<input id="shopEditName" value="${esc(data.shop_name||'')}"></label><label>Description<textarea id="shopEditDescription">${esc(data.description||'')}</textarea></label><label>Phone Number<input id="shopEditPhone" value="${esc(data.phone||'')}"></label><label>Address<input id="shopEditAddress" value="${esc(data.address||'')}"></label><label>City<input id="shopEditCity" value="${esc(data.city||'')}"></label><label>State<input id="shopEditState" value="${esc(data.state||'Bihar')}"></label><label>Seller PIN Code<input id="shopEditPincode" inputmode="numeric" maxlength="6" value="${esc(data.pincode||'')}" placeholder="Enter 6-digit PIN code"></label><button class="btn green" onclick="saveSellerShop('${id}')">Save shop details</button><button class="btn light" onclick="sellerForm()">Cancel</button></div>`)}
-async function saveSellerShop(id){let shop_name=document.getElementById('shopEditName').value.trim(),description=document.getElementById('shopEditDescription').value.trim(),phone=document.getElementById('shopEditPhone').value.trim(),address=document.getElementById('shopEditAddress').value.trim(),city=document.getElementById('shopEditCity').value.trim(),state=document.getElementById('shopEditState').value.trim(),pincode=document.getElementById('shopEditPincode').value.trim();if(!shop_name||!phone||!address||!city||!state||!/^[0-9]{6}$/.test(pincode))return sellerToast('Please complete all shop details and enter a valid 6-digit PIN code.');let {error}=await sb.rpc('seller_update_shop_details',{p_shop_id:id,p_shop_name:shop_name,p_description:description,p_phone:phone,p_address:address,p_city:city,p_state:state});if(error)return sellerToast('Unable to save shop details: '+error.message);let pinResult=await sb.rpc('seller_update_shop_pincode',{p_shop_id:id,p_pincode:pincode});if(pinResult.error)return sellerToast('Shop details were saved, but the PIN code could not be updated: '+pinResult.error.message);sellerToast('Shop details updated successfully.');sellerForm()}
 async function previewProductImages(input,previewId){let files=[...(input.files||[])],box=document.getElementById(previewId);if(files.length>3){input.value='';if(box)box.innerHTML='';return sellerToast('You can select up to 3 photos per product.')}if(!box)return;box.innerHTML='';input._compressedFiles=[];let tip=input.parentElement?.querySelector('.image-upload-tip');if(!files.length){if(tip)tip.textContent='You can upload up to 3 photos. Images will be compressed automatically before upload.';return}if(tip)tip.textContent='Compressing images…';for(let i=0;i<files.length;i++){try{let blob=await compressProductImage(files[i]);input._compressedFiles.push(blob);let img=document.createElement('img');img.className='upload-preview';img.alt='Compressed product photo '+(i+1);img.src=URL.createObjectURL(blob);img.onerror=()=>{img.alt='Preview could not be loaded'};box.appendChild(img)}catch(err){if(tip)tip.textContent='Image '+(i+1)+' could not be compressed: '+err.message;return sellerToast(err.message)}}if(tip)tip.textContent=`${input._compressedFiles.length} photo(s) ready • Total size: ${(input._compressedFiles.reduce((n,b)=>n+b.size,0)/1024).toFixed(1)} KB. Images will be uploaded when you add the product.`}
 async function compressProductImage(file){if(!file||!/^image\/(jpeg|png|webp)$/i.test(file.type))throw new Error('Please select a JPG, PNG or WebP image.');let sourceUrl=URL.createObjectURL(file),img=new Image();try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Unable to open the image. Please try a JPG, PNG or WebP file.'));img.src=sourceUrl});let maxSide=1600,qualities=[.82,.74,.66,.58,.50,.42,.34,.28],limit=50*1024;for(let pass=0;pass<10;pass++){let scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));let canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));let ctx=canvas.getContext('2d');if(!ctx)throw new Error('Image compression is not supported by this browser.');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);for(let quality of qualities){let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<limit)return blob}maxSide=Math.round(maxSide*.75)}throw new Error('The image could not be compressed below 50 KB. Please select a smaller image.')}finally{URL.revokeObjectURL(sourceUrl)}}
 async function uploadProductImageFiles(inputId,oldImages=[]){let input=document.getElementById(inputId),files=[...(input?.files||[])];if(!files.length)return (oldImages||[]).filter(Boolean).slice(0,3);if(files.length>3)throw new Error('You can upload a maximum of 3 photos per product.');let urls=[];for(let i=0;i<files.length;i++){let optimized=input._compressedFiles?.[i]||await compressProductImage(files[i]);if(optimized.size>=50*1024)throw new Error('Each image must be smaller than 50 KB.');let path=`${Date.now()}-${i}-${Math.random().toString(36).slice(2)}.jpg`;let {data,error}=await sb.storage.from('product-images').upload(path,optimized,{cacheControl:'3600',upsert:false,contentType:'image/jpeg'});if(error){let hint=error.message||'Storage upload error';if(/bucket|not found/i.test(hint))hint+=' — Please ask the administrator to check the product-images storage bucket.';if(/policy|permission|row level|unauthorized|403/i.test(hint))hint+=' — Please ask the administrator to check storage upload permissions.';throw new Error(hint)}let publicUrl=sb.storage.from('product-images').getPublicUrl(data.path).data.publicUrl;if(!publicUrl)throw new Error('Unable to generate a public URL for the uploaded image. Please check the storage bucket settings.');urls.push(publicUrl)}return urls}
 async function toggleSellerVariant(id,active,listingId){let {error}=await sb.from('shop_product_variants').update({active,updated_at:new Date().toISOString()}).eq('id',id);if(error)return sellerToast(error.message);await syncSellerVariantStock(listingId);manageSellerVariants(listingId)}
 async function deleteSellerVariant(id,listingId){if(!confirm('Are you sure you want to delete this variant? Existing order records will remain unchanged.'))return;let {error}=await sb.from('shop_product_variants').delete().eq('id',id);if(error)return sellerToast(error.message);await syncSellerVariantStock(listingId);manageSellerVariants(listingId)}
+async function sellerDeliverySettings(){
+ let {data:{user},error:ue}=await sb.auth.getUser();if(ue||!user)return sellerEntry();
+ let {data:shops,error:se}=await sb.from('shops').select('id,shop_name,status').eq('owner_id',user.id);
+ if(se)return sellerToast(se.message);let approved=(shops||[]).filter(s=>s.status==='approved');
+ if(!approved.length){setSellerPage('<h3>Delivery Time & PINs</h3><button class="btn light" onclick="sellerForm()">← Dashboard</button><div class="notice">An approved shop is required.</div>');return}
+ let {data:pins,error:pe}=await sb.from('delivery_allowed_pincodes').select('pincode,area_name').eq('active',true).order('pincode');
+ if(pe)return sellerToast('Unable to load Admin enabled PIN codes: '+pe.message);
+ let {data:settings,error:de}=await sb.from('seller_delivery_pincodes').select('shop_id,pincode,delivery_estimate,active').in('shop_id',approved.map(s=>s.id));
+ if(de)return sellerToast('Unable to load delivery settings: '+de.message);
+ let map=new Map((settings||[]).map(x=>[x.shop_id+'|'+x.pincode,x]));
+ let cards=approved.map(shop=>`<section class="seller-section"><h3>${esc(shop.shop_name)}</h3>${(pins||[]).map(pin=>{let row=map.get(shop.id+'|'+pin.pincode)||{};return `<div class="seller-order-card"><b>PIN ${esc(pin.pincode)}</b><div class="status">${esc(pin.area_name||'Admin enabled area')}</div><label class="seller-switch" style="margin-top:9px"><input id="dactive_${shop.id}_${pin.pincode}" type="checkbox" ${row.active?'checked':''}><span><b>Home delivery available</b><small>Enable this PIN for your shop.</small></span></label><label class="seller-order-status-label">Expected delivery time<input id="deta_${shop.id}_${pin.pincode}" maxlength="80" placeholder="e.g. 60 minutes / Today / Tomorrow" value="${esc(row.delivery_estimate||'')}"></label><button class="btn green seller-submit" onclick="saveSellerDeliverySetting('${shop.id}','${pin.pincode}')">Save PIN & Time</button></div>`}).join('')||'<div class="empty">No PIN codes are currently enabled by Admin.</div>'}</section>`).join('');
+ setSellerPage(`<div class="page-title-row"><button class="btn light" onclick="sellerForm()">←</button><h3>Delivery Time & PINs</h3></div><div class="notice">Only Admin-enabled PIN codes appear here. Set an estimate for every PIN where your shop delivers. Customers cannot place Home Delivery orders unless this is enabled.</div>${cards}`);
+}
+async function saveSellerDeliverySetting(shopId,pincode){
+ let active=!!document.getElementById('dactive_'+shopId+'_'+pincode)?.checked;
+ let estimate=document.getElementById('deta_'+shopId+'_'+pincode)?.value.trim()||'';
+ if(active&&!estimate)return sellerToast('Enter an expected delivery time before enabling this PIN.');
+ let {error}=await sb.from('seller_delivery_pincodes').upsert({shop_id:shopId,pincode,delivery_estimate:estimate,active},{onConflict:'shop_id,pincode'});
+ if(error)return sellerToast('Could not save delivery setting: '+error.message);
+ sellerToast('Delivery PIN and time saved.');sellerDeliverySettings();
+}
 async function sellerReviews(){let {data:{user}}=await sb.auth.getUser();if(!user)return sellerEntry();let {data,error}=await sb.from('shop_reviews').select('id,rating,review_text,created_at,shops!inner(shop_name,owner_id)').eq('shops.owner_id',user.id).order('created_at',{ascending:false}).limit(100);if(error)return sellerToast('Unable to load shop ratings: '+error.message);let rows=data||[],avg=rows.length?rows.reduce((n,r)=>n+Number(r.rating),0)/rows.length:0;setSellerPage(`<h3>Shop Ratings</h3><button class="btn light" onclick="sellerForm()">← Dashboard</button><div class="seller-section"><h2>★ ${avg.toFixed(1)} / 5</h2><div class="status">${rows.length} review(s) across your shops</div>${rows.map(r=>`<article class="seller-order-card"><b>${esc(r.shops?.shop_name||'Shop')} · ${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</b><p>${esc(r.review_text||'No written review provided')}</p><small>${new Date(r.created_at).toLocaleString('en-IN')}</small></article>`).join('')||'<div class="empty">No shop ratings have been received yet.</div>'}</div>`)}
 async function sellerOrders(){
   let {data:{user},error:ue}=await sb.auth.getUser();
@@ -325,9 +551,12 @@ async function sellerOrders(){
   if(se)return sellerToast(se.message);
   let approved=(shops||[]).filter(s=>s.status==='approved'),ids=approved.map(s=>s.id);
   if(!ids.length){setSellerPage('<div class="seller-orders-page"><header class="seller-orders-fixed-head"><button class="btn light" onclick="sellerForm()">← Back</button><h2>Seller Orders</h2></header><div class="notice">Orders will appear here once your shop is approved.</div></div>');return}
-  let {data:rows,error}=await sb.from('orders').select('id,order_number,shop_id,customer_name,customer_phone,delivery_address,total,status,order_mode,pickup_address_snapshot,coupon_code,discount,cancellation_reason,created_at,order_items(product_name_snapshot,unit_price,quantity,line_total,variant_snapshot)').in('shop_id',ids).order('created_at',{ascending:false}).limit(200);
+  let {data:rows,error}=await sb.from('orders').select('id,order_number,shop_id,customer_name,customer_phone,delivery_address,delivery_pincode,order_delivery_estimates(delivery_estimate,updated_at),total,status,order_mode,pickup_address_snapshot,coupon_code,discount,cancellation_reason,created_at,order_items(product_name_snapshot,unit_price,quantity,line_total,variant_snapshot)').in('shop_id',ids).order('created_at',{ascending:false}).limit(200);
   if(error)return sellerToast('Unable to load orders: '+error.message);
   let orders=rows||[];
+  let {data:etaSettings,error:etaSettingsError}=await sb.from('seller_delivery_pincodes').select('shop_id,pincode,delivery_estimate,active').in('shop_id',ids);
+  if(etaSettingsError)console.warn('Seller delivery settings lookup:',etaSettingsError.message);
+  let etaMap=new Map((etaSettings||[]).map(x=>[x.shop_id+'|'+x.pincode,x]));
   // Pull shop product metadata so order lines can show brand, description and MRP without altering order records.
   let {data:listingRows, error:listingErr}=await sb.from('shop_products').select('shop_id,product_id,mrp,selling_price,products(id,name,brand,description,image_url,images,categories(name))').in('shop_id',ids);
   if(listingErr)console.warn('Seller order product details lookup:',listingErr.message);
@@ -336,13 +565,13 @@ async function sellerOrders(){
   orders.forEach(o=>counts[o.status]=(counts[o.status]||0)+1);
   orders.sort((a,b)=>(rank[a.status]??99)-(rank[b.status]??99)||new Date(b.created_at)-new Date(a.created_at));
   let shopLabel=(id)=>(approved.find(s=>s.id===id)?.shop_name||'Shop');
-  let orderCards=orders.map(o=>{let st=o.status||'placed',items=o.order_items||[],shopName=shopLabel(o.shop_id);return `<article class="seller-order-card" data-seller-order-status="${esc(st)}"><div class="seller-order-top"><div><b class="seller-order-number">${esc(o.order_number||'Order')}</b><small>${esc(shopName)} · ${new Date(o.created_at).toLocaleString('en-IN')}</small></div><span class="seller-order-badge st-${esc(st)}">${esc(label[st]||st)}</span></div><section class="seller-order-customer"><b>${esc(o.customer_name||'Customer')}</b><div>☎ ${esc(o.customer_phone||'Phone number not provided')}</div><div>${o.order_mode==='store_pickup'?'🏪 Store Pickup':'🚚 Home Delivery'} · 📍 ${esc(o.order_mode==='store_pickup'?(o.pickup_address_snapshot||o.delivery_address||'Pickup address not specified'):(o.delivery_address||'Delivery address not provided'))}</div><div class="seller-payment-breakdown"><b>Payment Details</b><div>Coupon: ${esc(o.coupon_code||'No coupon applied')}</div><div>Coupon Discount: ${money(o.discount||0)}</div><div><strong>Order Total (saved): ${money(o.total)}</strong></div></div>${st==='cancelled'&&o.cancellation_reason?`<div class="notice">Cancellation reason: ${esc(o.cancellation_reason)}</div>`:''}</section><div class="seller-order-items-title">Products in This Order · ${items.length} product(s)</div>${items.length?items.map(i=>{let key=o.shop_id+'|'+String(i.product_name_snapshot||'').trim().toLowerCase(),p=productMap[key]||{},img=(p.images||[])[0]||p.image_url||'';return `<div class="seller-order-item-full">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<div class="seller-order-item-image-placeholder">📦</div>'}<div class="seller-order-item-details"><strong>${esc(i.product_name_snapshot||p.name||'Product')}</strong><div class="seller-order-brand">${esc(p.brand||'Brand not specified')}${p.categories?.name?` · ${esc(p.categories.name)}`:''}</div>${p.description?`<div class="seller-order-description">${esc(p.description)}</div>`:''}<div class="seller-order-prices"><span>MRP: ${p.mrp!=null?money(p.mrp):'—'}</span><span>Order rate: ${money(i.unit_price)}</span></div><div class="seller-order-qty">${i.variant_snapshot?`Variant: ${esc(i.variant_snapshot)} · `:''}Quantity: <b>${esc(i.quantity)}</b> × ${money(i.unit_price)}</div></div><strong class="seller-order-line-total">${money(i.line_total)}</strong></div>`}).join(''):'<div class="status">Order item details are unavailable.</div>'}<div class="seller-order-bottom"><span>Total quantity: ${items.reduce((n,i)=>n+(Number(i.quantity)||0),0)}</span><strong>Order total ${money(o.total)}</strong></div><label class="seller-order-status-label">Order Status<select id="ost_${o.id}" ${['delivered','cancelled'].includes(st)?'disabled':''}><option value="placed" ${st==='placed'?'selected':''}>Pending</option><option value="accepted" ${st==='accepted'?'selected':''}>Accepted</option><option value="preparing" ${st==='preparing'?'selected':''}>Preparing</option><option value="ready" ${st==='ready'?'selected':''}>Ready</option>${o.order_mode==='store_pickup'?'':`<option value="out_for_delivery" ${st==='out_for_delivery'?'selected':''}>Out for delivery</option>`}<option value="delivered" ${st==='delivered'?'selected':''}>Delivered</option><option value="cancelled" disabled ${st==='cancelled'?'selected':''}>Cancelled</option></select></label><button class="btn green seller-order-update" ${['delivered','cancelled'].includes(st)?'disabled':''} onclick="sellerOrderStatus('${o.id}')">Save Order Status</button></article>`}).join('');
+  let orderCards=orders.map(o=>{let st=o.status||'placed',items=o.order_items||[],shopName=shopLabel(o.shop_id),etaRow=Array.isArray(o.order_delivery_estimates)?o.order_delivery_estimates[0]:o.order_delivery_estimates;return `<article class="seller-order-card" data-seller-order-status="${esc(st)}"><div class="seller-order-top"><div><b class="seller-order-number">${esc(o.order_number||'Order')}</b><small>${esc(shopName)} · ${new Date(o.created_at).toLocaleString('en-IN')}</small></div><span class="seller-order-badge st-${esc(st)}">${esc(label[st]||st)}</span></div><section class="seller-order-customer"><b>${esc(o.customer_name||'Customer')}</b><div>☎ ${esc(o.customer_phone||'Phone number not provided')}</div><div>${o.order_mode==='store_pickup'?'🏪 Store Pickup':'🚚 Home Delivery'} · 📍 ${esc(o.order_mode==='store_pickup'?(o.pickup_address_snapshot||o.delivery_address||'Pickup address not specified'):(o.delivery_address||'Delivery address not provided'))}</div><div class="seller-payment-breakdown"><b>Payment Details</b><div>Coupon: ${esc(o.coupon_code||'No coupon applied')}</div><div>Coupon Discount: ${money(o.discount||0)}</div><div><strong>Order Total (saved): ${money(o.total)}</strong></div></div>${st==='cancelled'&&o.cancellation_reason?`<div class="notice">Cancellation reason: ${esc(o.cancellation_reason)}</div>`:''}</section><div class="seller-order-items-title">Products in This Order · ${items.length} product(s)</div>${items.length?items.map(i=>{let key=o.shop_id+'|'+String(i.product_name_snapshot||'').trim().toLowerCase(),p=productMap[key]||{},img=(p.images||[])[0]||p.image_url||'';return `<div class="seller-order-item-full">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<div class="seller-order-item-image-placeholder">📦</div>'}<div class="seller-order-item-details"><strong>${esc(i.product_name_snapshot||p.name||'Product')}</strong><div class="seller-order-brand">${esc(p.brand||'Brand not specified')}${p.categories?.name?` · ${esc(p.categories.name)}`:''}</div>${p.description?`<div class="seller-order-description">${esc(p.description)}</div>`:''}<div class="seller-order-prices"><span>MRP: ${p.mrp!=null?money(p.mrp):'—'}</span><span>Order rate: ${money(i.unit_price)}</span></div><div class="seller-order-qty">${i.variant_snapshot?`Variant: ${esc(i.variant_snapshot)} · `:''}Quantity: <b>${esc(i.quantity)}</b> × ${money(i.unit_price)}</div></div><strong class="seller-order-line-total">${money(i.line_total)}</strong></div>`}).join(''):'<div class="status">Order item details are unavailable.</div>'}<div class="seller-order-bottom"><span>Total quantity: ${items.reduce((n,i)=>n+(Number(i.quantity)||0),0)}</span><strong>Order total ${money(o.total)}</strong></div>${o.order_mode==='home_delivery'?`<label class="seller-order-status-label">Expected Delivery Time<input id="eta_${o.id}" type="text" maxlength="80" placeholder="e.g. 60 minutes / Today / Tomorrow" value="${esc(etaRow?.delivery_estimate||etaMap.get(o.shop_id+'|'+(o.delivery_pincode||''))?.delivery_estimate||'')}" style="display:block;width:100%;padding:10px;margin-top:5px;border:1px solid var(--line);border-radius:10px;background:#fff"><small>Required when accepting. You can update it later.</small></label>`:''}<label class="seller-order-status-label">Order Status<select id="ost_${o.id}"  ${['delivered','cancelled'].includes(st)?'disabled':''}><option value="placed" ${st==='placed'?'selected':''}>Pending</option><option value="accepted" ${st==='accepted'?'selected':''}>Accepted</option><option value="preparing" ${st==='preparing'?'selected':''}>Preparing</option><option value="ready" ${st==='ready'?'selected':''}>Ready</option>${o.order_mode==='store_pickup'?'':`<option value="out_for_delivery" ${st==='out_for_delivery'?'selected':''}>Out for delivery</option>`}<option value="delivered" ${st==='delivered'?'selected':''}>Delivered</option><option value="cancelled" disabled ${st==='cancelled'?'selected':''}>Cancelled</option></select></label><button class="btn green seller-order-update" ${['delivered','cancelled'].includes(st)?'disabled':''} onclick="sellerOrderStatus('${o.id}')">Save Order Status</button></article>`}).join('');
   let screen=`<div class="seller-orders-page"><header class="seller-orders-fixed-head"><button class="btn light" onclick="sellerForm()">← Dashboard</button><div><h2>Seller Orders</h2><small>Orders received by your approved shop(s).</small></div></header><div class="seller-order-summary"><div class="seller-order-stat pending"><b>${counts.placed||0}</b><span>Pending</span></div><div class="seller-order-stat"><b>${counts.accepted||0}</b><span>Accepted</span></div><div class="seller-order-stat"><b>${counts.preparing||0}</b><span>Preparing</span></div><div class="seller-order-stat done"><b>${counts.delivered||0}</b><span>Delivered</span></div></div><div class="seller-order-total">Total Orders <b>${orders.length}</b> · Pending Action <b>${counts.placed||0}</b></div><div class="seller-order-total" id="sellerNoticeArea">In-page order alerts are active while this page remains open. Phone notifications can be enabled separately.</div><label class="seller-order-status-label">Filter Orders<select id="sellerOrderFilter" onchange="filterSellerOrders(this.value)"><option value="all">All Orders</option><option value="placed">Pending</option><option value="accepted">Accepted</option><option value="preparing">Preparing</option><option value="ready">Ready</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></label>${orders.length?orderCards:'<div class="empty">No orders have been received yet.</div>'}</div>`;
   
   setSellerPage(screen);startSellerOrderWatch(ids,orders);
 }
-const VAPID_PUBLIC_KEY='BGZNOIzufQrnCLRPV6OlQgTOm7BGVVW05u8Gsao435CwgC91Y5Oi41euwQeVeFxW-fja0j-OWqKTey_wLE3FX40';
-function urlB64ToUint8Array(b64){const pad='='.repeat((4-b64.length%4)%4);const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))}
+
+
 let sellerAudioCtx=null;
 function sellerBeep(){try{sellerAudioCtx=sellerAudioCtx||new (window.AudioContext||window.webkitAudioContext)();const t=sellerAudioCtx.currentTime,o=sellerAudioCtx.createOscillator(),g=sellerAudioCtx.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(0.2,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.6);o.connect(g);g.connect(sellerAudioCtx.destination);o.start(t);o.stop(t+0.6)}catch(_){}}
 async function enableSellerPush(silent){
@@ -376,11 +605,28 @@ async function refreshSellerPushButton(){
   btn.textContent=enabled?'✓ Notifications Enabled':'Enable Order Notifications';
   btn.setAttribute('aria-pressed',String(enabled));btn.disabled=enabled;
 }
-async function startSellerOrderWatch(shopIds,initialOrders){if(sellerOrderPollTimer)clearInterval(sellerOrderPollTimer);setTimeout(()=>enableSellerPush(true),0);sellerLastOrderIds=new Set((initialOrders||[]).map(o=>o.id));let {data:{user}}=await sb.auth.getUser();let seenNotices=new Set();if(user){let {data:prior}=await sb.from('seller_notifications').select('id').eq('seller_id',user.id).order('created_at',{ascending:false}).limit(50);(prior||[]).forEach(n=>seenNotices.add(n.id))}let enable=document.createElement('button');enable.type='button';enable.id='sellerPushToggle';enable.className='btn seller-push-btn is-disabled';enable.textContent='Enable Order Notifications';enable.onclick=()=>enableSellerPush(false);document.getElementById('sellerNoticeArea')?.appendChild(enable);refreshSellerPushButton();sellerOrderPollTimer=setInterval(async()=>{if(user){let {data:notices}=await sb.from('seller_notifications').select('id,message,notification_type').eq('seller_id',user.id).order('created_at',{ascending:false}).limit(30);(notices||[]).filter(n=>!seenNotices.has(n.id)).forEach(n=>{seenNotices.add(n.id);sellerBeep();sellerToast(n.message||'A new order has been received.');if('Notification'in window&&Notification.permission==='granted')new Notification('A new order has been received.',{body:n.message||'A new order has been received..',tag:'sn-'+n.id})})}else{let {data,error}=await sb.from('orders').select('id,order_number,shop_id,created_at').in('shop_id',shopIds).order('created_at',{ascending:false}).limit(30);if(error)return;(data||[]).filter(o=>!sellerLastOrderIds.has(o.id)).forEach(o=>{sellerLastOrderIds.add(o.id);sellerToast('New order received: '+(o.order_number||'Order'));if('Notification'in window&&Notification.permission==='granted')new Notification('ShopSathi – New Order',{body:'Order '+(o.order_number||'received')+' received.'})})}},20000)}
+async function startSellerOrderWatch(shopIds,initialOrders){if(sellerOrderPollTimer)clearInterval(sellerOrderPollTimer);sellerLastOrderIds=new Set((initialOrders||[]).map(o=>o.id));let {data:{user}}=await sb.auth.getUser();let seenNotices=new Set(),polling=false;if(user){let {data:prior}=await sb.from('seller_notifications').select('id').eq('seller_id',user.id).order('created_at',{ascending:false}).limit(50);(prior||[]).forEach(n=>seenNotices.add(n.id))}sellerOrderPollTimer=setInterval(async()=>{if(polling||document.hidden||!document.querySelector('.seller-orders-page'))return;polling=true;try{if(user){let {data:notices,error}=await sb.from('seller_notifications').select('id,message,notification_type').eq('seller_id',user.id).order('created_at',{ascending:false}).limit(30);if(error)return;(notices||[]).filter(n=>!seenNotices.has(n.id)).forEach(n=>{seenNotices.add(n.id);sellerBeep();sellerToast(n.message||'A new order has been received.');if('Notification'in window&&Notification.permission==='granted')new Notification('ShopSathi Notification',{body:n.message||'A new order has been received.',tag:'sn-'+n.id})});if(seenNotices.size>100){let keep=new Set((notices||[]).map(n=>n.id));seenNotices=keep}}else{let {data,error}=await sb.from('orders').select('id,order_number,shop_id,created_at').in('shop_id',shopIds).order('created_at',{ascending:false}).limit(30);if(error)return;(data||[]).filter(o=>!sellerLastOrderIds.has(o.id)).forEach(o=>{sellerLastOrderIds.add(o.id);sellerToast('New order received: '+(o.order_number||'Order'));if('Notification'in window&&Notification.permission==='granted')new Notification('ShopSathi Notification',{body:'New order received: '+(o.order_number||'Order')})});if(sellerLastOrderIds.size>100)sellerLastOrderIds=new Set((data||[]).map(o=>o.id))}}finally{polling=false}},20000)}
 function filterSellerOrders(status){document.querySelectorAll('.seller-order-card[data-seller-order-status]').forEach(card=>card.style.display=(status==='all'||card.dataset.sellerOrderStatus===status)?'':'none')}
-async function sellerOrderStatus(id){let select=document.getElementById('ost_'+id);if(!select)return;let status=select.value;if(status==='cancelled')return sellerToast('Sellers cannot cancel customer orders.');let {error}=await sb.rpc('seller_update_order_status',{p_order_id:id,p_status:status});if(error)return sellerToast('Status update failed: '+error.message);sellerToast('Order Status updated successfully.');sellerOrders()}
+async function sellerOrderStatus(id){let select=document.getElementById('ost_'+id);if(!select)return;let status=select.value;if(status==='cancelled')return sellerToast('Sellers cannot cancel customer orders.');let eta=document.getElementById('eta_'+id)?.value.trim()||null;if(status==='accepted'&&document.getElementById('eta_'+id)&&!eta)return sellerToast('Enter the expected delivery time before accepting this Home Delivery order.');let {error}=await sb.rpc('seller_update_order_status',{p_order_id:id,p_status:status,p_delivery_estimate:eta});if(error)return sellerToast('Status update failed: '+error.message);sellerToast('Order Status updated successfully.');sellerOrders()}
 async function sellerLogin(){const btn=document.querySelector('#sellerContent button[onclick=\"sellerLogin()\"]');if(btn){btn.disabled=true;btn.textContent='Signing in…'}try{let email=document.getElementById('sellerEmail').value.trim(),password=document.getElementById('sellerPass').value;if(!email||password.length!==6)throw new Error('Please enter your email address and a password of exactly 6 characters.');let {data,error}=await sb.functions.invoke('shopsathi-login',{body:{identifier:email,password,login_type:'email'}});if(error)throw new Error(error.message||'The login service is currently unavailable. Please try again later.');if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error(data?.error||'Login session could not be created. Please contact the administrator.');let {error:setErr}=await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(setErr)throw setErr;await sellerForm()}catch(e){sellerToast(e.message||'Seller sign-in failed. Please check your credentials and try again.');if(btn){btn.disabled=false;btn.textContent='Seller Login'}}}
-async function logout(){await sb.auth.signOut();authHome()}
+async function logout(){
+  // Remove this seller's server-side push row and browser subscription before signing out.
+  try{
+    let {data:{user}}=await sb.auth.getUser();
+    let sub=null;
+    if('serviceWorker' in navigator&&'PushManager' in window){
+      let reg=await navigator.serviceWorker.ready;
+      sub=await reg.pushManager.getSubscription();
+    }
+    if(user&&sub){
+      let {error}=await sb.from('push_subscriptions').delete().eq('user_id',user.id).eq('role','seller').eq('endpoint',sub.endpoint);
+      if(error)console.warn('Seller push subscription cleanup:',error.message);
+    }
+    if(sub)await sub.unsubscribe();
+  }catch(e){console.warn('Seller push unsubscribe:',e?.message||e)}
+  await sb.auth.signOut();
+  authHome();
+}
 // ===== Add Product page (single flow: details -> price/variants -> save) =====
 function onProductIdentityInput(){window.sellerSelectedProduct=null;searchExistingProducts()}
 function variantRowHtml(n){let c=!!document.getElementById('useColourVariant')?.checked,z=!!document.getElementById('useSizeVariant')?.checked;return `<div class="variant-row"><div class="variant-row-head"><b class="vnum">Variant ${n}</b><button type="button" class="link-btn" onclick="removeVariantRow(this)">Remove</button></div><div class="variant-dimensions">${c?`<label>Colour<input class="vc" placeholder="e.g. Black" autocomplete="off"></label>`:''}${z?`<label>Size / Pack<input class="vs" placeholder="e.g. M, 500g" autocomplete="off"></label>`:''}</div><div class="two-col"><label>MRP<input class="vm" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave blank to use the selling price"></label><label>Selling price *<input class="vp" type="number" inputmode="decimal" min="0" step="0.01"></label></div><label>Stock *<input class="vq" type="number" inputmode="numeric" min="0" step="1" value="1"></label><label class="stock-threshold">Low Stock Alert Limit<input class="vl" type="number" inputmode="numeric" min="0" step="1" value="5"></label></div>`}
@@ -483,9 +729,9 @@ async function addListing(){
   }catch(e){sellerToast(e.message||'Unable to add product. Please try again.');busy(false)}
 }
 
-document.addEventListener('input',e=>{if(e.target.matches('input[type=password]')&&e.target.value.length>6)e.target.value=e.target.value.slice(0,6)});document.addEventListener('paste',e=>{if(e.target.matches('input[type=password]')){let t=(e.clipboardData||window.clipboardData)?.getData('text')||'';if(e.target.value.length+t.length>6){e.preventDefault();e.target.value=(e.target.value+t).slice(0,6)}}});sellerEntry();</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/shopsathi-sw.js', {scope:'/'}).catch(()=>{}));}</script>
+document.addEventListener('input',e=>{if(e.target.matches('input[type=password]')&&e.target.value.length>6)e.target.value=e.target.value.slice(0,6)});document.addEventListener('paste',e=>{if(e.target.matches('input[type=password]')){let t=(e.clipboardData||window.clipboardData)?.getData('text')||'';if(e.target.value.length+t.length>6){e.preventDefault();e.target.value=(e.target.value+t).slice(0,6)}}});sellerEntry();</script><script>if('serviceWorker' in navigator&&pushHostAllowed()){window.addEventListener('load',()=>navigator.serviceWorker.register('/shopsathi-sw.js', {scope:'/'}).catch(()=>{}));}</script>
 <script>(function(){
-const T={"Login":"लॉगिन","Shops":"दुकानें","Seller Center":"सेलर सेंटर","Home":"होम","Price: Low to High":"कीमत: कम से ज़्यादा","Price: High to Low":"कीमत: ज़्यादा से कम","Brand":"ब्रांड","Please try again.":"कृपया फिर से कोशिश करें।","Customer Website":"ग्राहक वेबसाइट","Loading Seller Center…":"सेलर सेंटर लोड हो रहा है…","SELLER CENTER":"सेलर सेंटर","Welcome Back 👋":"वापसी पर स्वागत है 👋","Registered Shops":"रजिस्टर्ड दुकानें","Approved Shops":"स्वीकृत दुकानें","Add New Product":"नया उत्पाद जोड़ें","You can add products once your shop is approved by the administrator.":"एडमिन द्वारा दुकान स्वीकृत होने के बाद आप उत्पाद जोड़ सकते हैं।","My Products":"मेरे उत्पाद","Orders":"ऑर्डर","Shop Ratings":"दुकान की रेटिंग","Your Shop":"आपकी दुकान","Register Your Shop":"अपनी दुकान रजिस्टर करें","Shop Name *":"दुकान का नाम *","Enter your shop name":"अपनी दुकान का नाम दर्ज करें","Shop Description":"दुकान का विवरण","Describe your shop and the products you offer":"अपनी दुकान और उपलब्ध उत्पादों का विवरण दें","Phone Number *":"फ़ोन नंबर *","Address *":"पता *","City *":"शहर *","Seller PIN Code *":"सेलर पिन कोड *","Enter 6-digit PIN code":"6 अंकों का पिन कोड दर्ज करें","Submit shop for approval":"स्वीकृति के लिए दुकान जमा करें","Approved ✓":"स्वीकृत ✓","Pending Approval":"स्वीकृति लंबित","Rejected":"अस्वीकृत","Edit":"संपादित करें","Logout":"लॉगआउट","Back to Dashboard":"डैशबोर्ड पर वापस जाएँ","You can manage products once your shop is approved.":"दुकान स्वीकृत होने के बाद आप उत्पाद मैनेज कर सकते हैं।","Total products":"कुल उत्पाद","In Stock":"स्टॉक में उपलब्ध","Low Stock":"कम स्टॉक","Out of Stock":"स्टॉक खत्म","All products":"सभी उत्पाद","Hidden":"छिपाए गए","Recently updated":"हाल ही में अपडेट किए गए","Stock: Low to High":"स्टॉक: कम से ज़्यादा","Stock: High to Low":"स्टॉक: ज़्यादा से कम","Search by product name":"उत्पाद के नाम से खोजें","No products found for this filter.":"इस फ़िल्टर के लिए कोई उत्पाद नहीं मिला।","Price & Stock":"कीमत और स्टॉक","Only the administrator can update the product name, category, brand, size, description and photos.":"उत्पाद का नाम, कैटेगरी, ब्रांड, साइज़, विवरण और फ़ोटो केवल एडमिन अपडेट कर सकता है।","This product has variants. Its price and stock are managed through the variants.":"इस उत्पाद के वेरिएंट हैं। इसकी कीमत और स्टॉक वेरिएंट के ज़रिए मैनेज होते हैं।","MRP":"एमआरपी","Selling price":"बिक्री मूल्य","Stock":"स्टॉक","Low Stock Alert Limit":"कम स्टॉक अलर्ट सीमा","A Low Stock alert will appear when inventory reaches this quantity or falls below it.":"स्टॉक इस संख्या तक पहुँचने या इससे कम होने पर अलर्ट मिलेगा।","Save":"सेव करें","Save Variant":"वेरिएंट सेव करें","Manage Variants":"वेरिएंट मैनेज करें","Variants are currently unavailable. Please contact the administrator.":"वेरिएंट अभी उपलब्ध नहीं हैं। कृपया एडमिन से संपर्क करें।","Out of stock":"स्टॉक खत्म","Existing Variants":"मौजूदा वेरिएंट","Variant photos (optional, max 3)":"वेरिएंट फ़ोटो (वैकल्पिक, अधिकतम 3)","SKU (optional)":"SKU (वैकल्पिक)","Update Variant":"वेरिएंट अपडेट करें","Cancel edit":"एडिट रद्द करें","Please enter a valid selling price.":"कृपया सही बिक्री मूल्य दर्ज करें।","MRP cannot be lower than the selling price.":"एमआरपी बिक्री मूल्य से कम नहीं हो सकता।","Please enter stock as a whole number.":"कृपया स्टॉक पूर्ण संख्या में दर्ज करें।","Low Stock Alert Limit must be a whole number equal to or greater than 0.":"कम स्टॉक अलर्ट सीमा 0 या उससे अधिक पूर्ण संख्या होनी चाहिए।","Please select at least one option: Colour or Size.":"कृपया कम से कम एक विकल्प चुनें: रंग या साइज़।","Please enter a colour.":"कृपया रंग दर्ज करें।","Please enter a size or pack.":"कृपया साइज़ या पैक दर्ज करें।","This SKU is already in use. Please enter a different SKU or leave the field blank.":"यह SKU पहले से उपयोग में है। कोई दूसरा SKU दर्ज करें या खाली छोड़ें।","Variant saved successfully.":"वेरिएंट सफलतापूर्वक सेव हो गया।","Unable to save the variant. Please try again.":"वेरिएंट सेव नहीं हो सका। कृपया फिर कोशिश करें।","Please enter your shop name.":"कृपया अपनी दुकान का नाम दर्ज करें।","Please enter your phone number, address and city.":"कृपया फ़ोन नंबर, पता और शहर दर्ज करें।","Please enter a valid 6-digit seller PIN code.":"कृपया सही 6 अंकों का सेलर पिन कोड दर्ज करें।","Your shop registration has been submitted. You can add products once it is approved by the administrator.":"आपकी दुकान रजिस्ट्रेशन के लिए भेज दी गई है। एडमिन की स्वीकृति के बाद आप उत्पाद जोड़ सकते हैं।","Seller Login":"सेलर लॉगिन","Create Seller Account":"सेलर खाता बनाएँ","Email":"ईमेल","Password":"पासवर्ड","Please enter your email address, a password of exactly 6 characters and your shop name.":"कृपया ईमेल, ठीक 6 अक्षरों का पासवर्ड और दुकान का नाम दर्ज करें।","Your seller account request has been submitted. Please verify your email, sign in and complete your shop registration.":"आपके सेलर खाते का अनुरोध भेज दिया गया है। ईमेल सत्यापित करें, लॉगिन करें और दुकान रजिस्ट्रेशन पूरा करें।","Save shop details":"दुकान की जानकारी सेव करें","Shop details updated successfully.":"दुकान की जानकारी सफलतापूर्वक अपडेट हुई।","Please complete all shop details and enter a valid 6-digit PIN code.":"कृपया दुकान की पूरी जानकारी और सही 6 अंकों का पिन कोड दर्ज करें।","Back":"वापस","Add":"जोड़ें","Product":"उत्पाद","Shop":"दुकान","Customer":"ग्राहक"},O=new WeakMap(),A=new WeakMap(),R=Object.create(null);for(const k in T)R[T[k]]=k;
+const T={"Login":"लॉगिन","Shops":"दुकानें","Seller Center":"सेलर सेंटर","Home":"होम","Price: Low to High":"कीमत: कम से ज़्यादा","Price: High to Low":"कीमत: ज़्यादा से कम","Brand":"ब्रांड","Please try again.":"कृपया फिर से कोशिश करें।","Customer Website":"ग्राहक वेबसाइट","Loading Seller Center…":"सेलर सेंटर लोड हो रहा है…","SELLER CENTER":"सेलर सेंटर","Welcome Back":"वापसी पर स्वागत है","Registered Shops":"रजिस्टर्ड दुकानें","Approved Shops":"स्वीकृत दुकानें","Add New Product":"नया उत्पाद जोड़ें","You can add products once your shop is approved by the administrator.":"एडमिन द्वारा दुकान स्वीकृत होने के बाद आप उत्पाद जोड़ सकते हैं।","My Products":"मेरे उत्पाद","Orders":"ऑर्डर","Shop Ratings":"दुकान की रेटिंग","Your Shop":"आपकी दुकान","Register Your Shop":"अपनी दुकान रजिस्टर करें","Shop Name *":"दुकान का नाम *","Enter your shop name":"अपनी दुकान का नाम दर्ज करें","Shop Description":"दुकान का विवरण","Describe your shop and the products you offer":"अपनी दुकान और उपलब्ध उत्पादों का विवरण दें","Phone Number *":"फ़ोन नंबर *","Address *":"पता *","City *":"शहर *","Seller PIN Code *":"सेलर पिन कोड *","Enter 6-digit PIN code":"6 अंकों का पिन कोड दर्ज करें","Submit shop for approval":"स्वीकृति के लिए दुकान जमा करें","Approved ✓":"स्वीकृत ✓","Pending Approval":"स्वीकृति लंबित","Rejected":"अस्वीकृत","Logout":"लॉगआउट","Back to Dashboard":"डैशबोर्ड पर वापस जाएँ","You can manage products once your shop is approved.":"दुकान स्वीकृत होने के बाद आप उत्पाद मैनेज कर सकते हैं।","Total products":"कुल उत्पाद","In Stock":"स्टॉक में उपलब्ध","Low Stock":"कम स्टॉक","Out of Stock":"स्टॉक खत्म","All products":"सभी उत्पाद","Hidden":"छिपाए गए","Recently updated":"हाल ही में अपडेट किए गए","Stock: Low to High":"स्टॉक: कम से ज़्यादा","Stock: High to Low":"स्टॉक: ज़्यादा से कम","Search by product name":"उत्पाद के नाम से खोजें","No products found for this filter.":"इस फ़िल्टर के लिए कोई उत्पाद नहीं मिला।","Price & Stock":"कीमत और स्टॉक","Only the administrator can update the product name, category, brand, size, description and photos.":"उत्पाद का नाम, कैटेगरी, ब्रांड, साइज़, विवरण और फ़ोटो केवल एडमिन अपडेट कर सकता है।","This product has variants. Its price and stock are managed through the variants.":"इस उत्पाद के वेरिएंट हैं। इसकी कीमत और स्टॉक वेरिएंट के ज़रिए मैनेज होते हैं।","MRP":"एमआरपी","Selling price":"बिक्री मूल्य","Stock":"स्टॉक","Low Stock Alert Limit":"कम स्टॉक अलर्ट सीमा","A Low Stock alert will appear when inventory reaches this quantity or falls below it.":"स्टॉक इस संख्या तक पहुँचने या इससे कम होने पर अलर्ट मिलेगा।","Save":"सेव करें","Save Variant":"वेरिएंट सेव करें","Manage Variants":"वेरिएंट मैनेज करें","Variants are currently unavailable. Please contact the administrator.":"वेरिएंट अभी उपलब्ध नहीं हैं। कृपया एडमिन से संपर्क करें।","Out of stock":"स्टॉक खत्म","Existing Variants":"मौजूदा वेरिएंट","Variant photos (optional, max 3)":"वेरिएंट फ़ोटो (वैकल्पिक, अधिकतम 3)","SKU (optional)":"SKU (वैकल्पिक)","Update Variant":"वेरिएंट अपडेट करें","Cancel edit":"एडिट रद्द करें","Please enter a valid selling price.":"कृपया सही बिक्री मूल्य दर्ज करें।","MRP cannot be lower than the selling price.":"एमआरपी बिक्री मूल्य से कम नहीं हो सकता।","Please enter stock as a whole number.":"कृपया स्टॉक पूर्ण संख्या में दर्ज करें।","Low Stock Alert Limit must be a whole number equal to or greater than 0.":"कम स्टॉक अलर्ट सीमा 0 या उससे अधिक पूर्ण संख्या होनी चाहिए।","Please select at least one option: Colour or Size.":"कृपया कम से कम एक विकल्प चुनें: रंग या साइज़।","Please enter a colour.":"कृपया रंग दर्ज करें।","Please enter a size or pack.":"कृपया साइज़ या पैक दर्ज करें।","This SKU is already in use. Please enter a different SKU or leave the field blank.":"यह SKU पहले से उपयोग में है। कोई दूसरा SKU दर्ज करें या खाली छोड़ें।","Variant saved successfully.":"वेरिएंट सफलतापूर्वक सेव हो गया।","Unable to save the variant. Please try again.":"वेरिएंट सेव नहीं हो सका। कृपया फिर कोशिश करें।","Please enter your shop name.":"कृपया अपनी दुकान का नाम दर्ज करें।","Please enter your phone number, address and city.":"कृपया फ़ोन नंबर, पता और शहर दर्ज करें।","Please enter a valid 6-digit seller PIN code.":"कृपया सही 6 अंकों का सेलर पिन कोड दर्ज करें।","Your shop registration has been submitted. You can add products once it is approved by the administrator.":"आपकी दुकान रजिस्ट्रेशन के लिए भेज दी गई है। एडमिन की स्वीकृति के बाद आप उत्पाद जोड़ सकते हैं।","Seller Login":"सेलर लॉगिन","Create Seller Account":"सेलर खाता बनाएँ","Email":"ईमेल","Password":"पासवर्ड","Please enter your email address, a password of exactly 6 characters and your shop name.":"कृपया ईमेल, ठीक 6 अक्षरों का पासवर्ड और दुकान का नाम दर्ज करें।","Your seller account request has been submitted. Please verify your email, sign in and complete your shop registration.":"आपके सेलर खाते का अनुरोध भेज दिया गया है। ईमेल सत्यापित करें, लॉगिन करें और दुकान रजिस्ट्रेशन पूरा करें।","Please complete all shop details and enter a valid 6-digit PIN code.":"कृपया दुकान की पूरी जानकारी और सही 6 अंकों का पिन कोड दर्ज करें।","Back":"वापस","Add":"जोड़ें","Product":"उत्पाद","Shop":"दुकान","Customer":"ग्राहक"},O=new WeakMap(),A=new WeakMap(),R=Object.create(null);for(const k in T)R[T[k]]=k;
 let lang=localStorage.getItem('shopsathi_language')==='hi'?'hi':'en';
 const pick=s=>(lang==='hi'?T:R)[s];
 function walk(n){if(n.nodeType===3){let b=O.has(n)?O.get(n):n.nodeValue;if(!O.has(n))O.set(n,b);let t=b.trim(),v=pick(t);if(v!==undefined){let z=b.replace(t,v);if(n.nodeValue!==z)n.nodeValue=z}}else if(n.nodeType===1){let a=A.get(n);for(const k of ['placeholder','title','aria-label','alt'])if(n.hasAttribute(k)){if(!a){a={};A.set(n,a)}if(!(k in a))a[k]=n.getAttribute(k);let b=a[k],t=b.trim(),v=pick(t),z=v===undefined?b:b.replace(t,v);if(n.getAttribute(k)!==z)n.setAttribute(k,z)}for(let c=n.firstChild;c;c=c.nextSibling)walk(c)}}
@@ -493,7 +739,7 @@ function set(l){lang=l==='hi'?'hi':'en';localStorage.setItem('shopsathi_language
 function add(){if(document.getElementById('ssLanguageSelect'))return;let h=document.querySelector('.header');if(!h)return;let w=document.createElement('label');w.className='ss-language-wrap';w.setAttribute('aria-label','Choose language');w.innerHTML='<span>🌐</span><select id="ssLanguageSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select>';h.appendChild(w);let q=w.querySelector('select');q.value=lang;q.addEventListener('change',()=>set(q.value))}
 let st=document.createElement('style');st.textContent='.ss-language-wrap{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #dce9e0;border-radius:11px;background:#fff;color:#24543c;font-size:12px;flex-shrink:0}.ss-language-wrap select{border:0;background:transparent;color:inherit;font:700 12px Inter,"Noto Sans Devanagari",sans-serif;outline:none;max-width:90px;cursor:pointer}';document.head.appendChild(st);
 let ob=new MutationObserver(rs=>{for(let r of rs){if(r.type==='characterData')walk(r.target);else if(r.type==='attributes')walk(r.target);else for(let n of r.addedNodes)walk(n)}});
-function init(){add();ob.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label','alt']});set(lang)}
+function init(){add();ob.observe(document.body,{subtree:true,childList:true});set(lang)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();</script>
 </body></html>

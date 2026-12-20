@@ -1,13 +1,14 @@
-const CACHE = 'shopsathi-shell-v2';
+const CACHE = 'shopsathi-shell-v4';
 const SHELL = [
   '/',
   '/index.html',
   '/seller.html',
+  '/common.js',
   '/manifest.webmanifest',
   '/seller-manifest.webmanifest',
-  '/shopsathi-icon.svg',
   '/shopsathi-icon-192.png',
-  '/shopsathi-icon-512.png'
+  '/shopsathi-icon-512.png',
+  '/shopsathi-icon-64.png'
 ];
 
 self.addEventListener('install', event => {
@@ -58,7 +59,7 @@ self.addEventListener('fetch', event => {
 self.addEventListener('push', event => {
   let data = {
     title: 'ShopSathi Notification',
-    body: 'Dekhne ke liye tap karein',
+    body: 'Tap to view',
     url: '/index.html',
     tag: 'shopsathi-order'
   };
@@ -66,14 +67,14 @@ self.addEventListener('push', event => {
     if (event.data) data = { ...data, ...event.data.json() };
   } catch (_) {}
 
-  event.waitUntil(self.registration.showNotification('ShopSathi Notification', {
-    body: data.body || 'ShopSathi par naya update hai.',
+  event.waitUntil(self.registration.showNotification(data.title || 'ShopSathi Notification', {
+    body: data.body || 'New update available on ShopSathi.',
     tag: data.tag || 'shopsathi-notification',
     renotify: true,
     requireInteraction: true,
     vibrate: [300, 100, 300],
-    icon: '/shopsathi-icon-192.png',
-    badge: '/shopsathi-icon.svg',
+    icon: '/shopsathi-icon-512.png',
+    badge: '/shopsathi-icon-192.png',
     data: { url: data.url || '/index.html' }
   }));
 });

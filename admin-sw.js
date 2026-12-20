@@ -11,8 +11,8 @@ self.addEventListener('push', e => {
     renotify: true,
     requireInteraction: true,
     vibrate: [300, 100, 300],
-    icon: '/shopsathi-icon.svg',
-    badge: '/shopsathi-icon.svg',
+    icon: '/shopsathi-icon-192.png',
+    badge: '/shopsathi-icon-192.png',
     data: { url: data.url || '/admin.html' }
   }));
 });
