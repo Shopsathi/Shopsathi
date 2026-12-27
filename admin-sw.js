@@ -3,7 +3,7 @@ self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', e => {
-  let data = { title: 'New order on shopsathi', body: 'Tap here', url: '/admin.html', tag: 'shopsathi-order' };
+  let data = { title: 'New order on Zemiox', body: 'Tap here', url: '/admin.html', tag: 'shopsathi-order' };
   try { data = { ...data, ...(e.data ? e.data.json() : {}) }; } catch (_) {}
   e.waitUntil(self.registration.showNotification(data.title, {
     body: data.body,

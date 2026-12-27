@@ -68,7 +68,7 @@ self.addEventListener('push', event => {
   } catch (_) {}
 
   event.waitUntil(self.registration.showNotification(data.title || 'ShopSathi Notification', {
-    body: data.body || 'New update available on ShopSathi.',
+    body: data.body || 'New update available on Zemiox.',
     tag: data.tag || 'shopsathi-notification',
     renotify: true,
     requireInteraction: true,

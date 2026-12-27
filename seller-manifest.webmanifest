@@ -1,7 +1,7 @@
 {
-  "name": "ShopSathi Seller Center",
-  "short_name": "ShopSathi Seller",
-  "description": "ShopSathi seller dashboard",
+  "name": "Zemiox Seller Center",
+  "short_name": "Zemiox Seller",
+  "description": "Zemiox seller dashboard",
   "start_url": "/seller.html",
   "scope": "/",
   "display": "standalone",
