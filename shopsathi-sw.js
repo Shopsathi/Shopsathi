@@ -1,6 +1,6 @@
-const SHELL_CACHE = 'shopsathi-shell-v5';
-const IMAGE_CACHE = 'shopsathi-product-images-v1';
-const API_CACHE = 'shopsathi-public-api-v1';
+const SHELL_CACHE = 'shopsathi-shell-v6';
+const IMAGE_CACHE = 'shopsathi-product-images-v2';
+const API_CACHE = 'shopsathi-public-api-v2';
 
 const SHELL = [
   '/',
@@ -65,7 +65,9 @@ self.addEventListener('fetch', event => {
 
       try {
         const response = await fetch(request);
-        if (response && response.ok && response.type !== 'opaque') {
+        // Cross-origin <img> requests are often opaque (no-cors).
+        // Cache API can store opaque responses, so allow them too.
+        if (response && (response.ok || response.type === 'opaque')) {
           await cache.put(request, response.clone());
           await trimImageCache(cache);
         }
