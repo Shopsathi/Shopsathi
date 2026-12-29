@@ -1,4 +1,7 @@
-const CACHE = 'shopsathi-shell-v4';
+const SHELL_CACHE = 'shopsathi-shell-v5';
+const IMAGE_CACHE = 'shopsathi-product-images-v1';
+const API_CACHE = 'shopsathi-public-api-v1';
+
 const SHELL = [
   '/',
   '/index.html',
@@ -11,11 +14,21 @@ const SHELL = [
   '/shopsathi-icon-64.png'
 ];
 
+const PRODUCT_IMAGE_HOST = 'gooscpeznchqkowvimdo.supabase.co';
+const PRODUCT_IMAGE_PATH = '/storage/v1/object/public/product-images/';
+const MAX_CACHED_IMAGES = 250;
+
+async function trimImageCache(cache) {
+  const keys = await cache.keys();
+  const excess = keys.length - MAX_CACHED_IMAGES;
+  if (excess > 0) {
+    await Promise.all(keys.slice(0, excess).map(key => cache.delete(key)));
+  }
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE);
-    // Cache each available file independently so one missing URL cannot
-    // prevent the entire service worker from installing.
+    const cache = await caches.open(SHELL_CACHE);
     await Promise.allSettled(SHELL.map(url => cache.add(url)));
     await self.skipWaiting();
   })());
@@ -23,9 +36,10 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
+    const keep = new Set([SHELL_CACHE, IMAGE_CACHE, API_CACHE]);
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter(key => key.startsWith('shopsathi-') && key !== CACHE)
+      .filter(key => key.startsWith('shopsathi-') && !keep.has(key))
       .map(key => caches.delete(key)));
     await self.clients.claim();
   })());
@@ -33,16 +47,64 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const request = event.request;
-  const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET') return;
 
-  // Keep app pages usable offline; leave API, auth and other data requests online.
-  if (request.mode !== 'navigate') return;
+  const url = new URL(request.url);
+
+  // Public product images: cache-first to avoid repeat Storage downloads.
+  // Only cache successful CORS-readable responses from the product-images bucket.
+  if (
+    url.hostname === PRODUCT_IMAGE_HOST &&
+    url.pathname.startsWith(PRODUCT_IMAGE_PATH) &&
+    request.destination === 'image'
+  ) {
+    event.respondWith((async () => {
+      const cache = await caches.open(IMAGE_CACHE);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+
+      try {
+        const response = await fetch(request);
+        if (response && response.ok && response.type !== 'opaque') {
+          await cache.put(request, response.clone());
+          await trimImageCache(cache);
+        }
+        return response;
+      } catch (_) {
+        return (await cache.match(request)) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  // Public catalogue endpoints: network-first, with cached fallback when offline.
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname === '/api/products' || url.pathname === '/api/products/categories')
+  ) {
+    event.respondWith((async () => {
+      const cache = await caches.open(API_CACHE);
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (_) {
+        return (await cache.match(request)) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  if (url.origin !== self.location.origin || request.mode !== 'navigate') return;
+
+  // Keep app pages usable offline; leave auth and private data requests online.
   event.respondWith((async () => {
     try {
       const response = await fetch(request);
       if (response && response.ok) {
-        const cache = await caches.open(CACHE);
+        const cache = await caches.open(SHELL_CACHE);
         cache.put(request, response.clone()).catch(() => {});
       }
       return response;
@@ -68,7 +130,7 @@ self.addEventListener('push', event => {
   } catch (_) {}
 
   event.waitUntil(self.registration.showNotification(data.title || 'ShopSathi Notification', {
-    body: data.body || 'New update available on Zemiox.',
+    body: data.body || 'New update available on ShopSathi.',
     tag: data.tag || 'shopsathi-notification',
     renotify: true,
     requireInteraction: true,
